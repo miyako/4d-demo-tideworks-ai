@@ -1,0 +1,37 @@
+{
+	"ok": true,
+	"screenshots": [
+		{
+			"file": "01-harbour-overview.png",
+			"size": 533531
+		},
+		{
+			"file": "02-berth-planner-catamaran.png",
+			"size": 492779
+		},
+		{
+			"file": "03-vessel-register-safety.png",
+			"size": 461030
+		},
+		{
+			"file": "04-boatyard-lift-conflict.png",
+			"size": 475128
+		},
+		{
+			"file": "05-fuel-accounts-billing.png",
+			"size": 422004
+		},
+		{
+			"file": "06-search-analytics.png",
+			"size": 356952
+		},
+		{
+			"file": "07-preferences-themes.png",
+			"size": 345168
+		},
+		{
+			"file": "08-harbour-overview-dark.png",
+			"size": 584356
+		}
+	]
+}

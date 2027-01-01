@@ -1,0 +1,98 @@
+{
+	"executedAt": "2027-01-01T00:53:08.939Z",
+	"durationMs": 52,
+	"allPassed": true,
+	"totalAssertions": 11,
+	"passedAssertions": 11,
+	"failedAssertions": 0,
+	"postRunCounts": {
+		"owners": 18,
+		"vessels": 22,
+		"berths": 18,
+		"reservations": 24,
+		"movements": 35,
+		"yardBookings": 15,
+		"workOrders": 11,
+		"invoices": 13,
+		"safetyDocuments": 34
+	},
+	"assertions": [
+		{
+			"id": "SEED-01",
+			"category": "Dataset & Idempotence",
+			"name": "Deterministic Bluehaven Marina seed populates all 15 normalized tables idempotently",
+			"passed": true,
+			"detail": "Owners=18, Vessels=22, Berths=18, SecondRunSeeded=False"
+		},
+		{
+			"id": "BERTH-01",
+			"category": "Berth Suitability",
+			"name": "Catamaran SV Solent Whisper (7.2m beam + 0.4m margin) rejects free berths A-04 (4.4m) and B-02 (4.8m) for insufficient width",
+			"passed": true,
+			"detail": "A-04=Insufficient width: requires 7.80m incl. margin, max 4.40m | B-02=Insufficient width: requires 7.80m incl. margin, max 4.80m | freeButTooNarrow=A-04,B-02"
+		},
+		{
+			"id": "BERTH-02",
+			"category": "Berth Suitability & Atomic Booking",
+			"name": "Planner recommends multihull hammerhead H-02 (8.6m) and reserves it atomically with compliance snapshots",
+			"passed": true,
+			"detail": "Recommended=H-02, Status=Reserved, InsAtBooking=Valid, RegAtBooking=Valid"
+		},
+		{
+			"id": "BERTH-03",
+			"category": "Transactional Anti-Double-Booking & Stale Race",
+			"name": "Overlapping booking on H-02 and stale version stamp are rolled back inside transaction; duplicate requestToken safely replays",
+			"passed": true,
+			"detail": "OverlapRejected=True, StaleConflict=True, IdempotentReplay=True"
+		},
+		{
+			"id": "BERTH-04",
+			"category": "Configurable Safety Margins",
+			"name": "Increasing beam clearance margin to 1.8m (7.2m + 1.8m = 9.0m > 8.6m) rejects H-02",
+			"passed": true,
+			"detail": "RequiredBeamWith1.8mMargin=9.0m vs H-02 MaxBeam=8.6m -> suitable=False"
+		},
+		{
+			"id": "MOVE-01",
+			"category": "Vessel Movement Lifecycle",
+			"name": "Arrival check-in, compatible berth move, incompatible move rollback, and append-only VesselMovement protection",
+			"passed": true,
+			"detail": "ArrivalOk=True, ValidMoveOk=True, NarrowCatMoveBlocked=True, AppendOnlyProtected=True"
+		},
+		{
+			"id": "MOVE-02",
+			"category": "Departure Safety & Account Hold Gate",
+			"name": "Departure is blocked while safety or account holds remain, rejects blank override reason, and logs AuthorisedDepartureOverride when authorised",
+			"passed": true,
+			"detail": "HoldCount=4, OverrideStatus=Departed, OverrideMovements=1"
+		},
+		{
+			"id": "YARD-01",
+			"category": "Boatyard Slot & Equipment Capacity",
+			"name": "Saturday 09:00 LIFT-35T request is blocked by committed travel lift (capacity 1), suggests free slot, books 14:00, and blocks uninsured contractor",
+			"passed": true,
+			"detail": "09:00Suggested=2027-05-29 14:00-16:00, 14:00BookedRef=YRD-2027-0015, UninsuredContractorBlocked=True"
+		},
+		{
+			"id": "WORK-01",
+			"category": "Work Order State Machine & Billing Link",
+			"name": "Work order rejects illegal state skip, calculates labour+parts total (£279.00), and generates billable ServiceTransaction on Sign-Off",
+			"passed": true,
+			"detail": "IllegalSkipBlocked=True, EstimateGBP=279, GeneratedCharges=1"
+		},
+		{
+			"id": "BILL-01",
+			"category": "Immutable Invoices & Credit/Reissue",
+			"name": "Issued invoice blocks direct edit/delete and atomically executes Credit Note + Replacement Invoice correction with snapshot JSON",
+			"passed": true,
+			"detail": "DirectEditBlocked=True, DeleteBlocked=True, Original=INV-2027-0010(Credited) -> CRN-2027-0002 + INV-2027-0011"
+		},
+		{
+			"id": "SAFE-API-01",
+			"category": "Expiry Escalation & External APIs",
+			"name": "Mandatory document escalation flags expired/expiring items and ExternalApiService parses marine weather, FX, and holiday caches",
+			"passed": true,
+			"detail": "ExpiredOrMissing=4, ExpiringSoon=4, WindKt=13.8, GBP/EUR=1.1724"
+		}
+	]
+}

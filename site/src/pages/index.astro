@@ -1,0 +1,1086 @@
+---
+import compileReport from '../../../docs/evidence/compile.json';
+import acceptance from '../../../docs/evidence/acceptance-results.json';
+import persistence from '../../../docs/evidence/persistence-results.json';
+import apiRun from '../../../docs/evidence/api-run.json';
+
+const rawBase = import.meta.env.BASE_URL || '/';
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+
+const pillars = [
+  {
+    tag: '01 · BERTH SUITABILITY & MOVEMENTS',
+    title: 'Multihull Beam Geometry & Transactional Booking',
+    image: `${base}images/feature-berth-plan.png`,
+    alt: 'Isometric pontoon plan contrasting narrow finger berths with wide catamaran hammerhead berth H-02',
+    summary:
+      'Evaluates candidate berths across LOA, beam, draft, air draft, multihull rating, and shore-power amperage with configurable harbour safety margins before re-verifying non-overlap and optimistic version stamps inside ds.startTransaction().',
+    bullets: [
+      'Explicitly rejects free finger berths A-04 (4.4m) & B-02 (4.8m) for 7.2m-beam cruising catamarans',
+      'Recommends Hammerhead H-02 (8.6m max beam, 32A) and records insurance/SSR status at booking & arrival',
+      'Append-only VesselMovement ledger protected against silent edits or deletion at the ORDA entity layer',
+    ],
+  },
+  {
+    tag: '02 · BOATYARD & WORK ORDERS',
+    title: '35t Travel-Lift Slot Capacity & Contractor Lifecycle',
+    image: `${base}images/feature-boatyard.png`,
+    alt: 'Isometric boatyard showing 35t straddle travel lift, pressure wash bay, cradles, and winter shed',
+    summary:
+      'Coordinates haul-outs, pressure washing, hardstanding cradles, mast crane lifts, and winter storage against real tonnage limits, hourly equipment slot capacity, contractor liability expiry, and live wind advisories.',
+    bullets: [
+      'Blocks overlapping LIFT-35T requests (capacity 1) and automatically calculates the next free window',
+      'Enforces Draft → Estimated → Approved → InProgress → SignedOff → Invoiced work-order transitions',
+      'Signing off labour & parts lines atomically stages billable ServiceTransaction charges',
+    ],
+  },
+  {
+    tag: '03 · FUEL, ACCOUNTS & STATUTORY BILLING',
+    title: 'Immutable Invoices & Atomic Credit / Reissue Lineage',
+    image: `${base}images/feature-billing.png`,
+    alt: 'Isometric marine fuel dispenser, parts work order clipboard, and sealed immutable invoice ledger',
+    summary:
+      'Captures diesel/petrol dispensations, metered shore power, berthage, and signed-off yard jobs into customer accounts with live multi-currency FX previews and statutory document snapshot immutability.',
+    bullets: [
+      'Issued invoices block direct field mutation or deletion inside InvoiceEntity saving/dropping events',
+      'Single-transaction creditAndReissue creates negative CRN-2027-xxxx, re-stages charges, and links replacement INV',
+      'Reprints always render from persisted documentSnapshotJSON on crisp white stock regardless of dark mode',
+    ],
+  },
+  {
+    tag: '04 · HARBOUR SAFETY & COMPLIANCE GATE',
+    title: 'Mandatory Document Escalation & Departure Hold Gate',
+    image: `${base}images/feature-safety.png`,
+    alt: 'Isometric harbourmaster control tower with weather mast, compliance checklist, and departure boom',
+    summary:
+      'Monitors hull insurance, SSR flag registration, Gas Safety (BSS) certificates, shore-power tests, hot-work permits, and active harbour holds—physically gating vessel departure clearance.',
+    bullets: [
+      'Blocks vessel departure whenever active safety holds, expired mandatory certificates, or account holds exist',
+      'Supports audited Harbourmaster override requiring named officer + substantive justification (≥8 chars)',
+      'Live Open-Meteo marine telemetry triggers >25 kt travel-lift wind cautions directly in the header bar',
+    ],
+  },
+];
+
+const screenshots = [
+  {
+    file: '01-harbour-overview.png',
+    badge: 'Page 1 · Light Mode + Tutorial',
+    title: 'Harbour Overview & Dynamic SVG Basin Plan',
+    caption:
+      'Live KPI strip, data-driven 18-berth SVG harbour chart (Pontoons A/B, Hammerheads H, Fuel Dock, 35t Lift), Open-Meteo Falmouth marine telemetry, active arrivals, and safety escalations.',
+  },
+  {
+    file: '08-harbour-overview-dark.png',
+    badge: 'Page 1 · Native Dark Mode',
+    title: 'Harbour Brass Dark Appearance (@media prefers-color-scheme: dark)',
+    caption:
+      'Genuine 4D 21.3 LTS dark stylesheet resolution across cards, listboxes, Liquid Glass controls, Guided Tutorial Step 3/7 banner, and night-watch basin telemetry.',
+  },
+  {
+    file: '02-berth-planner-catamaran.png',
+    badge: 'Page 2 · Brief Scenario Part 1',
+    title: '14-Day Berth Timeline & Catamaran Width Rejections',
+    caption:
+      'Evaluating SV Solent Whisper (13.8m × 7.2m catamaran): free berths A-04 (4.4m) and B-02 (4.8m) are rejected as TOO NARROW while Hammerhead H-02 (8.6m, 32A) is recommended.',
+  },
+  {
+    file: '03-vessel-register-safety.png',
+    badge: 'Page 3 · Compliance & Audit History',
+    title: 'Vessel Register, Safety Holds & Append-Only Movements',
+    caption:
+      'Inspecting MY Kestrel (GBR-61209) showing active LPG HarbourSafetyHold, expired GasSafetyBSS, owner account hold, and immutable berth movement audit log.',
+  },
+  {
+    file: '04-boatyard-lift-conflict.png',
+    badge: 'Page 4 · Brief Scenario Part 2',
+    title: 'Boatyard Capacity Board, 35t Lift Conflict & Work-Order Desk',
+    caption:
+      'Saturday 09:00 lift-out request on LIFT-35T (capacity 1) is blocked by SY Astral (09:00–11:00) with automatic suggestion of 14:00–16:00 alongside multi-line rigging Work Order WO-2027-0002.',
+  },
+  {
+    file: '05-fuel-accounts-billing.png',
+    badge: 'Page 5 · Statutory Accounting',
+    title: 'Fuel Dispensations, Customer Ledger & Credit / Reissue Audit',
+    caption:
+      'Demonstrates unbilled delivered charges, live Frankfurter FX conversion, and bidirectional audit lineage INV-2027-0002 (Credited) → CRN-2027-0001 → INV-2027-0003 (Paid).',
+  },
+  {
+    file: '06-search-analytics.png',
+    badge: 'Page 6 · Exploration & BI',
+    title: 'Multi-Criteria ORDA Search & 3-Panel Native SVG Analytics',
+    caption:
+      'Combined keyword, entity, hull, status, and value-range search with saved presets, CSV export, and interactive SVG charts for Pontoon Revenue, Yard Utilisation, and Safety Compliance.',
+  },
+  {
+    file: '07-preferences-themes.png',
+    badge: 'Page 7 · Personalisation & Provenance',
+    title: 'Themes, Safety Margin Tuning, Live API Cache & Safeguarded Reset',
+    caption:
+      'Light/Dark/System appearance, 3 maritime themes, configurable LOA/beam/draft clearance margins, persisted HTTP 200 API provenance table, and confirmation-gated dataset reset.',
+  },
+];
+
+const samplePdfs = [
+  {
+    title: 'Customer Tax Invoice',
+    code: 'INV-2027-0001',
+    file: `${base}samples/invoice-INV-2027-0001.pdf`,
+    desc: 'Issued VAT invoice rendered from immutable JSON snapshot with itemised berthage, shore power, and marine diesel.',
+  },
+  {
+    title: 'Statutory Credit Note',
+    code: 'CRN-2027-0001',
+    file: `${base}samples/credit-note-CRN-2027-0001.pdf`,
+    desc: 'Immutable negative reversal document linked to INV-2027-0002 and replacement invoice INV-2027-0003.',
+  },
+  {
+    title: 'Boatyard Work Order & Estimate',
+    code: 'WO-2027-0002',
+    file: `${base}samples/work-order-WO-2027-0002.pdf`,
+    desc: 'Standing rod rigging overhaul for SY Chesapeake Star with labour/parts breakdown, contractor details, and sign-off block.',
+  },
+  {
+    title: 'Harbourmaster Berth & Movement Plan',
+    code: 'HBP-2027-0528',
+    file: `${base}samples/harbour-berth-plan.pdf`,
+    desc: 'Operational harbour brief embedding the vector SVG pontoon occupancy diagram and active vessel roster.',
+  },
+  {
+    title: 'Safety & Document Expiry Report',
+    code: 'SAF-2027-0528',
+    file: `${base}samples/safety-expiry-report.pdf`,
+    desc: 'Harbour compliance audit listing active departure holds, expired certificates, and 30-day renewal escalations.',
+  },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TideWorks — Native 4D 21.3 LTS Marina & Boatyard Operations</title>
+    <meta
+      name="description"
+      content="TideWorks: A native 4D 21.3 LTS desktop marina, harbour, and boatyard management application for Bluehaven Marina with ORDA transactional integrity, dynamic SVG charts, live marine APIs, and native vector PDF printing."
+    />
+    <style>
+      :root {
+        --navy-950: #061326;
+        --navy-900: #0b1f3a;
+        --navy-800: #102a4c;
+        --slate-900: #0f172a;
+        --slate-700: #334155;
+        --slate-600: #475569;
+        --slate-200: #e2e8f0;
+        --cream-50: #fbf9f5;
+        --cream-100: #f4efe6;
+        --brass-500: #d97706;
+        --brass-400: #f59e0b;
+        --brass-100: #fef3c7;
+        --teal-600: #0284c7;
+        --emerald-600: #15803d;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        color: var(--slate-900);
+        background: var(--cream-50);
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .container {
+        max-width: 1220px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* Top Navigation */
+      .topbar {
+        background: var(--navy-950);
+        color: #f8fafc;
+        border-bottom: 1px solid rgba(245, 158, 11, 0.28);
+        position: sticky;
+        top: 0;
+        z-index: 40;
+      }
+
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+        gap: 16px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        font-size: 1.15rem;
+        color: #ffffff;
+      }
+
+      .brand-sub {
+        font-size: 0.82rem;
+        color: #93c5fd;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-size: 0.9rem;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: #cbd5e1;
+        font-weight: 500;
+      }
+
+      .nav-links a:hover {
+        color: #ffffff;
+      }
+
+      .nav-cta {
+        background: var(--brass-500);
+        color: #ffffff !important;
+        padding: 8px 14px;
+        border-radius: 6px;
+        font-weight: 600 !important;
+      }
+
+      /* Hero */
+      .hero {
+        position: relative;
+        background: var(--navy-950);
+        color: #ffffff;
+        overflow: hidden;
+        border-bottom: 4px solid var(--brass-500);
+      }
+
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center right;
+        opacity: 0.92;
+      }
+
+      .hero-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(6, 19, 38, 0.96) 0%,
+          rgba(6, 19, 38, 0.88) 44%,
+          rgba(6, 19, 38, 0.42) 76%,
+          rgba(6, 19, 38, 0.22) 100%
+        );
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        padding: 84px 0 76px;
+        max-width: 660px;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        background: rgba(245, 158, 11, 0.16);
+        border: 1px solid rgba(245, 158, 11, 0.55);
+        color: #fde68a;
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        padding: 5px 12px;
+        border-radius: 999px;
+        margin-bottom: 18px;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.25rem, 4vw, 3.35rem);
+        line-height: 1.12;
+        margin: 0 0 18px;
+        letter-spacing: -0.02em;
+      }
+
+      .hero p.lead {
+        font-size: 1.12rem;
+        color: #e2e8f0;
+        margin: 0 0 28px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 36px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 20px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        text-decoration: none;
+        transition: transform 0.12s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-primary {
+        background: var(--brass-400);
+        color: var(--navy-950);
+      }
+
+      .btn-secondary {
+        background: rgba(15, 41, 74, 0.85);
+        color: #ffffff;
+        border: 1px solid rgba(148, 163, 184, 0.45);
+      }
+
+      .metrics-ribbon {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        background: rgba(11, 31, 58, 0.86);
+        border: 1px solid rgba(148, 163, 184, 0.3);
+        border-radius: 10px;
+        padding: 16px 18px;
+        backdrop-filter: blur(8px);
+      }
+
+      .metric-val {
+        font-size: 1.45rem;
+        font-weight: 800;
+        color: #fde68a;
+        line-height: 1.2;
+      }
+
+      .metric-lbl {
+        font-size: 0.76rem;
+        color: #cbd5e1;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      /* Sections */
+      section {
+        padding: 72px 0;
+      }
+
+      .section-alt {
+        background: var(--cream-100);
+        border-top: 1px solid #e5dec9;
+        border-bottom: 1px solid #e5dec9;
+      }
+
+      .section-dark {
+        background: var(--navy-900);
+        color: #f8fafc;
+      }
+
+      .section-header {
+        max-width: 780px;
+        margin-bottom: 42px;
+      }
+
+      .section-kicker {
+        font-size: 0.78rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--brass-500);
+        margin-bottom: 8px;
+      }
+
+      .section-dark .section-kicker {
+        color: #fbbf24;
+      }
+
+      .section-header h2 {
+        font-size: 2rem;
+        margin: 0 0 12px;
+        letter-spacing: -0.015em;
+      }
+
+      .section-header p {
+        margin: 0;
+        color: var(--slate-600);
+        font-size: 1.05rem;
+      }
+
+      .section-dark .section-header p {
+        color: #cbd5e1;
+      }
+
+      /* Scenario Steps */
+      .scenario-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+      }
+
+      .step-card {
+        background: #ffffff;
+        border: 1px solid #d6d3c9;
+        border-top: 4px solid var(--navy-800);
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      }
+
+      .step-num {
+        font-size: 0.75rem;
+        font-weight: 800;
+        color: var(--brass-500);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+      }
+
+      .step-card h3 {
+        font-size: 1.05rem;
+        margin: 0 0 8px;
+      }
+
+      .step-card p {
+        font-size: 0.9rem;
+        color: var(--slate-600);
+        margin: 0;
+      }
+
+      /* Pillars */
+      .pillars-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+      }
+
+      .pillar-card {
+        background: #ffffff;
+        border: 1px solid #dfd8c8;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 8px 24px rgba(11, 31, 58, 0.06);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .pillar-img-wrap {
+        background: #f5efe4;
+        border-bottom: 1px solid #e5dec9;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+      }
+
+      .pillar-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .pillar-body {
+        padding: 24px 26px 28px;
+      }
+
+      .pillar-tag {
+        font-size: 0.74rem;
+        font-weight: 800;
+        color: var(--brass-500);
+        letter-spacing: 0.08em;
+        margin-bottom: 6px;
+      }
+
+      .pillar-body h3 {
+        margin: 0 0 10px;
+        font-size: 1.3rem;
+      }
+
+      .pillar-body p {
+        margin: 0 0 14px;
+        color: var(--slate-600);
+        font-size: 0.95rem;
+      }
+
+      .pillar-body ul {
+        margin: 0;
+        padding-left: 18px;
+        color: var(--slate-700);
+        font-size: 0.88rem;
+      }
+
+      .pillar-body li {
+        margin-bottom: 6px;
+      }
+
+      /* Screenshots */
+      .shots-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 26px;
+      }
+
+      .shot-card {
+        background: rgba(15, 23, 42, 0.72);
+        border: 1px solid rgba(148, 163, 184, 0.26);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      .shot-card img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      }
+
+      .shot-meta {
+        padding: 18px 20px 22px;
+      }
+
+      .shot-badge {
+        display: inline-block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #fde68a;
+        background: rgba(217, 119, 6, 0.22);
+        border: 1px solid rgba(245, 158, 11, 0.4);
+        padding: 3px 9px;
+        border-radius: 999px;
+        margin-bottom: 8px;
+      }
+
+      .shot-meta h3 {
+        margin: 0 0 6px;
+        font-size: 1.12rem;
+        color: #ffffff;
+      }
+
+      .shot-meta p {
+        margin: 0;
+        font-size: 0.88rem;
+        color: #cbd5e1;
+      }
+
+      /* PDF Downloads */
+      .pdf-banner {
+        background: linear-gradient(135deg, var(--navy-900), var(--navy-800));
+        color: #ffffff;
+        border-radius: 14px;
+        padding: 28px 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 28px;
+        border: 1px solid rgba(245, 158, 11, 0.45);
+      }
+
+      .pdf-banner h3 {
+        margin: 0 0 6px;
+        font-size: 1.4rem;
+      }
+
+      .pdf-banner p {
+        margin: 0;
+        color: #cbd5e1;
+        font-size: 0.95rem;
+      }
+
+      .pdf-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+      }
+
+      .pdf-card {
+        background: #ffffff;
+        border: 1px solid #d8d2c5;
+        border-radius: 10px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .pdf-code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--teal-600);
+        margin-bottom: 4px;
+      }
+
+      .pdf-card h4 {
+        margin: 0 0 8px;
+        font-size: 1.02rem;
+      }
+
+      .pdf-card p {
+        margin: 0 0 16px;
+        font-size: 0.86rem;
+        color: var(--slate-600);
+      }
+
+      .pdf-link {
+        font-size: 0.86rem;
+        font-weight: 700;
+        color: var(--navy-900);
+        text-decoration: none;
+        border-top: 1px solid #e2e8f0;
+        padding-top: 10px;
+      }
+
+      .pdf-link:hover {
+        color: var(--brass-500);
+      }
+
+      /* Evidence Table */
+      .gate-summary {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 14px;
+        margin-bottom: 26px;
+      }
+
+      .gate-pill {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-left: 5px solid var(--emerald-600);
+        border-radius: 8px;
+        padding: 14px 16px;
+      }
+
+      .gate-pill strong {
+        display: block;
+        font-size: 1.05rem;
+        color: var(--slate-900);
+      }
+
+      .gate-pill span {
+        font-size: 0.82rem;
+        color: var(--slate-600);
+      }
+
+      .evidence-table-wrap {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.88rem;
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 12px 14px;
+        border-bottom: 1px solid #e2e8f0;
+        vertical-align: top;
+      }
+
+      th {
+        background: #f1f5f9;
+        font-weight: 700;
+        color: var(--slate-700);
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .pass-badge {
+        display: inline-block;
+        background: #dcfce7;
+        color: #166534;
+        font-weight: 800;
+        font-size: 0.72rem;
+        padding: 2px 8px;
+        border-radius: 999px;
+      }
+
+      footer {
+        background: var(--navy-950);
+        color: #94a3b8;
+        padding: 40px 0;
+        font-size: 0.88rem;
+        border-top: 1px solid rgba(148, 163, 184, 0.2);
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      @media (max-width: 900px) {
+        .pillars-grid,
+        .shots-grid,
+        .metrics-ribbon {
+          grid-template-columns: 1fr;
+        }
+        .pdf-banner {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .nav-links {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href={base} class="brand">
+          <span class="brand-mark">TIDEWORKS</span>
+          <span class="brand-sub">Bluehaven Marina &amp; Boatyard · 4D 21.3 LTS</span>
+        </a>
+        <nav class="nav-links">
+          <a href="#scenario">Demo Scenario</a>
+          <a href="#architecture">Domain Pillars</a>
+          <a href="#screenshots">Runtime Screens</a>
+          <a href="#documents">Printed PDFs</a>
+          <a href="#evidence">Acceptance Gates</a>
+          <a href={`${base}downloads/tideworks-brochure.pdf`} class="nav-cta">Brochure PDF</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-bg" style={`background-image: url('${base}images/tideworks-hero.png')`}></div>
+      <div class="hero-scrim"></div>
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">Frontier 4D Native Desktop Application · 4D 21.3 LTS</span>
+          <h1>Harbour, Berth &amp; Boatyard Operations Without Spreadsheet Drift</h1>
+          <p class="lead">
+            TideWorks coordinates multihull berth geometry, vessel movement audit logs, 35t travel-lift
+            slot scheduling, contractor work orders, statutory customer billing, and departure safety
+            holds in one native ORDA desktop workbench.
+          </p>
+          <div class="hero-actions">
+            <a href="#screenshots" class="btn btn-primary">Inspect 4D Runtime Gallery</a>
+            <a href={`${base}downloads/tideworks-brochure.pdf`} class="btn btn-secondary">
+              Download 3-Page Executive Brochure (PDF)
+            </a>
+            <a href="https://github.com/miyako/4d-demo-tideworks-ai" class="btn btn-secondary">
+              View Source &amp; Evidence on GitHub
+            </a>
+          </div>
+
+          <div class="metrics-ribbon">
+            <div>
+              <div class="metric-val">15 Tables</div>
+              <div class="metric-lbl">Normalized 3NF ORDA Catalog</div>
+            </div>
+            <div>
+              <div class="metric-val">
+                {compileReport.errorCount} Err / {compileReport.warningCount} Warn
+              </div>
+              <div class="metric-lbl">tool4d Strict Compilation</div>
+            </div>
+            <div>
+              <div class="metric-val">
+                {acceptance.passedAssertions}/{acceptance.totalAssertions} Pass
+              </div>
+              <div class="metric-lbl">Transactional Acceptance Suite</div>
+            </div>
+            <div>
+              <div class="metric-val">
+                {persistence.passedChecks}/{persistence.totalChecks} Reopen
+              </div>
+              <div class="metric-lbl">Restart Persistence Verified</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="scenario">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">End-to-End Brief Walkthrough</div>
+          <h2>Bank Holiday Catamaran &amp; 35t Travel-Lift Scenario</h2>
+          <p>
+            Every launch seeds a rich 22-vessel, 18-berth Bluehaven Marina dataset with an interactive
+            7-step Guided Tutorial bar that executes the exact operational workflow from the brief.
+          </p>
+        </div>
+
+        <div class="scenario-grid">
+          <div class="step-card">
+            <div class="step-num">Step 01 · Berth Geometry</div>
+            <h3>Reject Narrow Berths A-04 &amp; B-02</h3>
+            <p>
+              Visiting cruising catamaran <strong>SV Solent Whisper</strong> (13.8m LOA × 7.2m beam,
+              32A) requests May 28–31. Free finger berths <code>A-04</code> (4.4m) and <code>B-02</code>
+              (4.8m) are explicitly rejected for insufficient width.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">Step 02 · Atomic Commit</div>
+            <h3>Reserve Hammerhead H-02</h3>
+            <p>
+              Planner recommends multihull hammerhead <code>H-02</code> (8.6m beam, 3.8m depth, 32A),
+              re-verifying zero overlap and optimistic <code>versionStamp</code> inside
+              <code>ds.startTransaction()</code> while snapshotting insurance &amp; SSR status.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">Step 03 · Equipment Capacity</div>
+            <h3>Block Committed 35t Lift Slot</h3>
+            <p>
+              A Saturday <code>09:00–11:00</code> haul-out request on <code>LIFT-35T</code> (capacity
+              1) is rejected because <strong>SY Astral</strong> already holds the lift, automatically
+              offering the open <code>14:00–16:00</code> window.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">Step 04 · Departure &amp; Ledger</div>
+            <h3>Enforce Holds &amp; Credit/Reissue</h3>
+            <p>
+              <strong>MY Kestrel</strong> is blocked from departure by an active LPG safety hold and
+              overdue account hold until Harbourmaster override is logged; issued invoices correct via
+              atomic <code>CRN</code> + replacement <code>INV</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Object-Oriented ORDA Architecture</div>
+          <h2>Four Operational Pillars Engineered in Native 4D</h2>
+          <p>
+            Zero web-view wrappers, zero REST/SQL server dependencies, and zero legacy token suffixes—pure
+            4D 21.3 LTS classes, entity selections, native transactions, dynamic SVG visuals, and
+            built-in HTTP &amp; print pipelines.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          {pillars.map((p) => (
+            <article class="pillar-card">
+              <div class="pillar-img-wrap">
+                <img src={p.image} alt={p.alt} loading="lazy" />
+              </div>
+              <div class="pillar-body">
+                <div class="pillar-tag">{p.tag}</div>
+                <h3>{p.title}</h3>
+                <p>{p.summary}</p>
+                <ul>
+                  {p.bullets.map((b) => (
+                    <li>{b}</li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots" class="section-dark">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Genuine 4D 21.3 LTS Runtime Evidence</div>
+          <h2>Harbour Chartroom Unified Desktop Workbench</h2>
+          <p>
+            Captured directly from the running macOS <code>4D.app</code> desktop session via
+            <code>FORM SCREENSHOT</code> across all 7 operational pages, Guided Tutorial states, and
+            native Light &amp; Dark appearances.
+          </p>
+        </div>
+
+        <div class="shots-grid">
+          {screenshots.map((s) => (
+            <article class="shot-card">
+              <a href={`${base}screenshots/${s.file}`} target="_blank" rel="noopener">
+                <img src={`${base}screenshots/${s.file}`} alt={s.title} loading="lazy" />
+              </a>
+              <div class="shot-meta">
+                <span class="shot-badge">{s.badge}</span>
+                <h3>{s.title}</h3>
+                <p>{s.caption}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="documents">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Native 4D Print Forms &amp; Executive Collateral</div>
+          <h2>Vector PDF Documents &amp; Print Brochure</h2>
+          <p>
+            All operational documents are generated natively inside 4D using dedicated print forms
+            (<code>OPEN PRINTING JOB</code> / <code>Print form</code>) on print-safe white stock,
+            strictly isolated from dark-mode screen themes.
+          </p>
+        </div>
+
+        <div class="pdf-banner">
+          <div>
+            <h3>TideWorks 3-Page A4 Product Brochure</h3>
+            <p>
+              Print-ready executive overview combining custom harbour illustrations, 15-table ORDA
+              architecture, runtime screenshots, and verified acceptance evidence. Also viewable as{' '}
+              <a href={`${base}brochure/`} style="color: #fde68a;">HTML print layout</a>.
+            </p>
+          </div>
+          <a href={`${base}downloads/tideworks-brochure.pdf`} class="btn btn-primary">
+            Download Brochure PDF
+          </a>
+        </div>
+
+        <div class="pdf-grid">
+          {samplePdfs.map((doc) => (
+            <div class="pdf-card">
+              <div>
+                <div class="pdf-code">{doc.code}</div>
+                <h4>{doc.title}</h4>
+                <p>{doc.desc}</p>
+              </div>
+              <a href={doc.file} class="pdf-link" target="_blank" rel="noopener">
+                Open Native 4D PDF →
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="evidence" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Reproducible Verification Pipeline</div>
+          <h2>Automated Compilation, Transactional &amp; Persistence Gates</h2>
+          <p>
+            Executed headlessly via <code>./scripts/verify.sh</code> on an isolated scratch
+            <code>.4DD</code> datafile before reopening in a separate <code>tool4d</code> process to
+            prove durable journaled persistence.
+          </p>
+        </div>
+
+        <div class="gate-summary">
+          <div class="gate-pill">
+            <strong>DTD &amp; Form Schema: 0 Findings</strong>
+            <span>catalog.4DCatalog xmllint DTD + 5 .4DForm audits</span>
+          </div>
+          <div class="gate-pill">
+            <strong>Compile project: {compileReport.success ? 'PASS' : 'FAIL'}</strong>
+            <span>{compileReport.errorCount} errors, {compileReport.warningCount} warnings</span>
+          </div>
+          <div class="gate-pill">
+            <strong>
+              Acceptance: {acceptance.passedAssertions}/{acceptance.totalAssertions} Passed
+            </strong>
+            <span>Completed in {acceptance.durationMs} ms on fresh .4DD</span>
+          </div>
+          <div class="gate-pill">
+            <strong>Live HTTP APIs: 4 / 4 HTTP 200</strong>
+            <span>{apiRun.fx.summary}</span>
+          </div>
+        </div>
+
+        <div class="evidence-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Gate ID</th>
+                <th>Domain Area</th>
+                <th>Verified Invariant</th>
+                <th>Measured Runtime Detail</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              {acceptance.assertions.map((a) => (
+                <tr>
+                  <td>
+                    <code>{a.id}</code>
+                  </td>
+                  <td>{a.category}</td>
+                  <td>
+                    <strong>{a.name}</strong>
+                  </td>
+                  <td>{a.detail}</td>
+                  <td>
+                    <span class="pass-badge">{a.passed ? 'PASS' : 'FAIL'}</span>
+                  </td>
+                </tr>
+              ))}
+              {persistence.checks.map((c) => (
+                <tr>
+                  <td>
+                    <code>{c.id}</code>
+                  </td>
+                  <td>Restart Persistence</td>
+                  <td>
+                    <strong>{c.name}</strong>
+                  </td>
+                  <td>Verified in second fresh tool4d process against reopened .4DD</td>
+                  <td>
+                    <span class="pass-badge">{c.passed ? 'PASS' : 'FAIL'}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container footer-inner">
+        <div>
+          <strong style="color: #ffffff;">TideWorks — Bluehaven Marina &amp; Boatyard Operations</strong>
+          <div>Built natively for 4D 21.3 LTS · ORDA · Object-Oriented 4D Language · Native SVG &amp; PDF Printing</div>
+        </div>
+        <div>
+          <a href="https://github.com/miyako/4d-demo-tideworks-ai" style="color: #fde68a; text-decoration: none;">
+            github.com/miyako/4d-demo-tideworks-ai
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

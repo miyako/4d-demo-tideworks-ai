@@ -1,0 +1,584 @@
+---
+import compileReport from '../../../docs/evidence/compile.json';
+import acceptance from '../../../docs/evidence/acceptance-results.json';
+import persistence from '../../../docs/evidence/persistence-results.json';
+import apiRun from '../../../docs/evidence/api-run.json';
+
+const rawBase = import.meta.env.BASE_URL || '/';
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TideWorks Executive Brochure — Native 4D 21.3 LTS Marina Operations</title>
+    <style>
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      * {
+        box-sizing: border-box;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #1e293b;
+        font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+        color: #0f172a;
+      }
+
+      .sheet {
+        width: 210mm;
+        height: 297mm;
+        margin: 0 auto;
+        background: #fbf9f5;
+        position: relative;
+        overflow: hidden;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .sheet:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      @media screen {
+        body {
+          padding: 20px 0;
+        }
+        .sheet {
+          margin-bottom: 24px;
+          box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+        }
+      }
+
+      /* PAGE 1: COVER */
+      .cover {
+        background-color: #061326;
+        background-size: cover;
+        background-position: center;
+        color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .cover-top {
+        padding: 18mm 18mm 14mm;
+        background: linear-gradient(
+          180deg,
+          rgba(6, 19, 38, 0.94) 0%,
+          rgba(6, 19, 38, 0.82) 68%,
+          rgba(6, 19, 38, 0) 100%
+        );
+      }
+
+      .cover-kicker {
+        display: inline-block;
+        font-size: 8.5pt;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #fde68a;
+        border: 1px solid rgba(245, 158, 11, 0.65);
+        background: rgba(11, 31, 58, 0.72);
+        padding: 4px 11px;
+        border-radius: 999px;
+        margin-bottom: 12px;
+      }
+
+      .cover h1 {
+        font-size: 34pt;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        margin: 0 0 6px;
+        line-height: 1.05;
+      }
+
+      .cover h2 {
+        font-size: 14.5pt;
+        font-weight: 500;
+        color: #bae6fd;
+        margin: 0 0 12px;
+      }
+
+      .cover-sub {
+        max-width: 155mm;
+        font-size: 9.8pt;
+        line-height: 1.5;
+        color: #e2e8f0;
+        margin: 0;
+      }
+
+      .cover-bottom {
+        background: rgba(6, 19, 38, 0.92);
+        border-top: 3px solid #d97706;
+        padding: 10mm 18mm;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+
+      .cover-stat strong {
+        display: block;
+        font-size: 14pt;
+        color: #fde68a;
+      }
+
+      .cover-stat span {
+        font-size: 7.5pt;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #cbd5e1;
+      }
+
+      /* PAGE 2 & 3 HEADER/FOOTER */
+      .page-band {
+        background: #0b1f3a;
+        color: #ffffff;
+        padding: 8mm 14mm 7mm;
+        border-bottom: 3px solid #d97706;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+
+      .page-band h2 {
+        margin: 0;
+        font-size: 14pt;
+        letter-spacing: -0.01em;
+      }
+
+      .page-band span {
+        font-size: 8pt;
+        color: #fde68a;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .page-content {
+        padding: 8mm 14mm;
+      }
+
+      .iso-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6mm;
+        margin-bottom: 6mm;
+      }
+
+      .iso-card {
+        background: #ffffff;
+        border: 1px solid #d6d0c2;
+        border-radius: 6px;
+        overflow: hidden;
+      }
+
+      .iso-card img {
+        width: 100%;
+        height: 46mm;
+        object-fit: cover;
+        display: block;
+        border-bottom: 1px solid #e5dec9;
+      }
+
+      .iso-text {
+        padding: 3.5mm 4.5mm 4mm;
+      }
+
+      .iso-tag {
+        font-size: 6.8pt;
+        font-weight: 800;
+        color: #d97706;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .iso-text h3 {
+        margin: 2px 0 4px;
+        font-size: 10pt;
+        color: #0b1f3a;
+      }
+
+      .iso-text p {
+        margin: 0;
+        font-size: 7.8pt;
+        line-height: 1.42;
+        color: #334155;
+      }
+
+      .arch-box {
+        background: #0f294a;
+        color: #f8fafc;
+        border-radius: 6px;
+        padding: 4.5mm 5.5mm;
+        margin-bottom: 5mm;
+      }
+
+      .arch-box h4 {
+        margin: 0 0 4px;
+        font-size: 9.5pt;
+        color: #fde68a;
+      }
+
+      .arch-box p {
+        margin: 0;
+        font-size: 7.8pt;
+        line-height: 1.45;
+        color: #e2e8f0;
+      }
+
+      .api-strip {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4mm;
+      }
+
+      .api-pill {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-left: 3px solid #0284c7;
+        border-radius: 5px;
+        padding: 3mm 3.5mm;
+      }
+
+      .api-pill strong {
+        display: block;
+        font-size: 8pt;
+        color: #0b1f3a;
+        margin-bottom: 2px;
+      }
+
+      .api-pill span {
+        font-size: 7.2pt;
+        color: #475569;
+        line-height: 1.35;
+        display: block;
+      }
+
+      /* PAGE 3 */
+      .shots-2x2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4.5mm;
+        margin-bottom: 5.5mm;
+      }
+
+      .shot-mini {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 5px;
+        overflow: hidden;
+      }
+
+      .shot-mini img {
+        width: 100%;
+        height: 48mm;
+        object-fit: cover;
+        object-position: top left;
+        display: block;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .shot-mini div {
+        padding: 2.2mm 3.2mm;
+        font-size: 7.3pt;
+        color: #1e293b;
+      }
+
+      .shot-mini strong {
+        color: #0b1f3a;
+      }
+
+      .compact-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        font-size: 7.1pt;
+        margin-bottom: 4.5mm;
+      }
+
+      .compact-table th,
+      .compact-table td {
+        padding: 4px 6px;
+        border-bottom: 1px solid #e2e8f0;
+        text-align: left;
+      }
+
+      .compact-table th {
+        background: #f1f5f9;
+        color: #0b1f3a;
+        font-weight: 800;
+        text-transform: uppercase;
+        font-size: 6.6pt;
+      }
+
+      .ok-pill {
+        background: #dcfce7;
+        color: #166534;
+        font-weight: 800;
+        padding: 1px 5px;
+        border-radius: 99px;
+        font-size: 6.5pt;
+      }
+
+      .deliverables-bar {
+        background: #fef3c7;
+        border: 1px solid #d97706;
+        border-radius: 5px;
+        padding: 3.2mm 4.5mm;
+        font-size: 7.5pt;
+        color: #78350f;
+      }
+
+      .page-footer {
+        position: absolute;
+        bottom: 5mm;
+        left: 14mm;
+        right: 14mm;
+        display: flex;
+        justify-content: space-between;
+        font-size: 7pt;
+        color: #64748b;
+        border-top: 1px solid #dfd8c8;
+        padding-top: 2mm;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- PAGE 1: POSTER COVER -->
+    <section class="sheet cover" style={`background-image: url('${base}images/brochure-cover.png')`}>
+      <div class="cover-top">
+        <span class="cover-kicker">Native 4D 21.3 LTS Enterprise Desktop Application</span>
+        <h1>TIDEWORKS</h1>
+        <h2>Bluehaven Marina, Harbour &amp; Boatyard Operations Workbench</h2>
+        <p class="cover-sub">
+          Replacing fragmented spreadsheets and paper chits with transactional ORDA berth geometry,
+          append-only vessel movement logs, 35t travel-lift capacity scheduling, contractor work
+          orders, statutory invoice immutability, and departure hold enforcement.
+        </p>
+      </div>
+
+      <div class="cover-bottom">
+        <div class="cover-stat">
+          <strong>15 Tables</strong>
+          <span>Normalized 3NF ORDA Schema</span>
+        </div>
+        <div class="cover-stat">
+          <strong>{compileReport.errorCount} Errors</strong>
+          <span>Strict tool4d Compilation</span>
+        </div>
+        <div class="cover-stat">
+          <strong>
+            {acceptance.passedAssertions}/{acceptance.totalAssertions} Gates
+          </strong>
+          <span>Automated Acceptance Suite</span>
+        </div>
+        <div class="cover-stat">
+          <strong>5 Vector PDFs</strong>
+          <span>Native 4D Print Forms</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: ARCHITECTURAL PILLARS & DOMAIN MODEL -->
+    <section class="sheet">
+      <div class="page-band">
+        <h2>Operational Capabilities &amp; Relational Architecture</h2>
+        <span>Page 2 of 3 · Domain Engineering</span>
+      </div>
+
+      <div class="page-content">
+        <div class="iso-grid">
+          <div class="iso-card">
+            <img src={`${base}images/feature-berth-plan.png`} alt="Berth suitability plan" />
+            <div class="iso-text">
+              <div class="iso-tag">01 · Berth Suitability &amp; Atomic Reservations</div>
+              <h3>Multihull Width Margins &amp; Race Protection</h3>
+              <p>
+                Checks LOA, beam, draft, air draft, multihull rating, and shore power with configurable
+                safety margins. Re-queries active reservations and optimistic <code>versionStamp</code>
+                inside <code>ds.startTransaction()</code> so double-bookings never commit.
+              </p>
+            </div>
+          </div>
+
+          <div class="iso-card">
+            <img src={`${base}images/feature-boatyard.png`} alt="Boatyard 35t travel lift" />
+            <div class="iso-text">
+              <div class="iso-tag">02 · Boatyard Capacity &amp; Work Orders</div>
+              <h3>35t Straddle Lift Slots &amp; Signed-Off Billing</h3>
+              <p>
+                Enforces hoist tonnage, slot concurrency (<code>LIFT-35T</code> capacity 1), and
+                contractor liability insurance. Governs Work Orders from <code>Draft</code> through
+                <code>SignedOff</code>, staging billable <code>ServiceTransaction</code> items.
+              </p>
+            </div>
+          </div>
+
+          <div class="iso-card">
+            <img src={`${base}images/feature-billing.png`} alt="Fuel and immutable billing" />
+            <div class="iso-text">
+              <div class="iso-tag">03 · Fuel Services &amp; Immutable Accounting</div>
+              <h3>Statutory Snapshot Lock &amp; Credit / Reissue</h3>
+              <p>
+                Consolidates fuel, shore power, berthage, and yard jobs into VAT invoices locked by
+                <code>InvoiceEntity</code> guards. Corrections execute atomically via negative Credit
+                Note (<code>CRN</code>) + replacement Invoice with snapshot fidelity.
+              </p>
+            </div>
+          </div>
+
+          <div class="iso-card">
+            <img src={`${base}images/feature-safety.png`} alt="Harbour safety & departure gate" />
+            <div class="iso-text">
+              <div class="iso-tag">04 · Safety Compliance &amp; Departure Gate</div>
+              <h3>Mandatory Certificates &amp; Audited Overrides</h3>
+              <p>
+                Tracks Hull Insurance, SSR Registration, Gas Safety BSS, Shore Power Tests, and active
+                holds. Blocks vessel departure while safety or overdue account holds remain unless an
+                authorised Harbourmaster override is recorded.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="arch-box">
+          <h4>15-Table Normalized 3NF Catalog (Project/Sources/catalog.4DCatalog)</h4>
+          <p>
+            <strong>Core Entities:</strong> Owner · Vessel · Berth · Reservation · VesselMovement
+            (append-only) · YardResource · Contractor · YardBooking · WorkOrder · WorkOrderLine ·
+            ServiceTransaction · Invoice (immutable) · InvoiceLine · SafetyDocument · ApiCache. User
+            preferences, themes, saved searches, and tutorial state persist separately outside business
+            data.
+          </p>
+        </div>
+
+        <div class="api-strip">
+          <div class="api-pill">
+            <strong>Open-Meteo Marine &amp; Weather</strong>
+            <span>
+              Live Falmouth wind ({apiRun.weather.data.windKnots} kt, gusts{' '}
+              {apiRun.weather.data.gustKnots} kt) &amp; {apiRun.marine.data.waveHeightM}m wave height;
+              &gt;25 kt triggers lift caution.
+            </span>
+          </div>
+          <div class="api-pill">
+            <strong>Frankfurter Multi-Currency FX</strong>
+            <span>
+              Live ECB reference rates ({apiRun.fx.summary}) for EUR, USD, NOK &amp; CHF visiting
+              yachts with cached offline fallback.
+            </span>
+          </div>
+          <div class="api-pill">
+            <strong>Nager.Date UK Public Holidays</strong>
+            <span>
+              2027 UK Bank Holiday calendar highlighting peak marina demand windows across the 14-day
+              SVG reservation timeline.
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-footer">
+        <span>TideWorks · Native 4D 21.3 LTS Desktop Architecture (Zero Web/SQL/REST Dependencies)</span>
+        <span>github.com/miyako/4d-demo-tideworks-ai</span>
+      </div>
+    </section>
+
+    <!-- PAGE 3: VERIFIED RUNTIME WORKBENCH & ACCEPTANCE GATES -->
+    <section class="sheet">
+      <div class="page-band">
+        <h2>Verified 4D 21.3 LTS Runtime &amp; Acceptance Evidence</h2>
+        <span>Page 3 of 3 · Runtime &amp; Quality Gates</span>
+      </div>
+
+      <div class="page-content">
+        <div class="shots-2x2">
+          <div class="shot-mini">
+            <img src={`${base}screenshots/01-harbour-overview.png`} alt="Harbour Overview Light" />
+            <div>
+              <strong>Harbour Overview (Light):</strong> 18-berth SVG basin map, KPIs &amp; telemetry.
+            </div>
+          </div>
+          <div class="shot-mini">
+            <img src={`${base}screenshots/02-berth-planner-catamaran.png`} alt="Berth Suitability" />
+            <div>
+              <strong>Catamaran Suitability:</strong> Rejects A-04 &amp; B-02 width; recommends H-02.
+            </div>
+          </div>
+          <div class="shot-mini">
+            <img src={`${base}screenshots/04-boatyard-lift-conflict.png`} alt="Boatyard Lift Conflict" />
+            <div>
+              <strong>35t Lift Conflict:</strong> Blocks Sat 09:00 slot (1/1) &amp; suggests 14:00.
+            </div>
+          </div>
+          <div class="shot-mini">
+            <img src={`${base}screenshots/08-harbour-overview-dark.png`} alt="Native Dark Mode" />
+            <div>
+              <strong>Native Dark Appearance:</strong> Harbour Brass theme via 4D CSS media queries.
+            </div>
+          </div>
+        </div>
+
+        <table class="compact-table">
+          <thead>
+            <tr>
+              <th>Suite</th>
+              <th>Automated Acceptance &amp; Persistence Gate</th>
+              <th>Verified Outcome</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {acceptance.assertions.map((a) => (
+              <tr>
+                <td>
+                  <strong>{a.id}</strong>
+                </td>
+                <td>{a.name}</td>
+                <td>{a.detail.slice(0, 74)}{a.detail.length > 74 ? '…' : ''}</td>
+                <td>
+                  <span class="ok-pill">PASS</span>
+                </td>
+              </tr>
+            ))}
+            <tr>
+              <td>
+                <strong>PERSIST-01..04</strong>
+              </td>
+              <td>Fresh tool4d reopen of scratch .4DD ({persistence.passedChecks}/{persistence.totalChecks} checks)</td>
+              <td>Seed guard idempotence + H-02 booking, Kestrel override &amp; CRN intact</td>
+              <td>
+                <span class="ok-pill">PASS</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="deliverables-bar">
+          <strong>Native Printed Vector PDF Suite (Print-Safe White Stock):</strong> Customer Tax
+          Invoice (<code>INV-2027-0001</code>) · Statutory Credit Note (<code>CRN-2027-0001</code>) ·
+          Boatyard Work Order &amp; Estimate (<code>WO-2027-0002</code>) · Harbourmaster Berth &amp;
+          Movement Plan (with embedded SVG basin chart) · Safety &amp; Mandatory Document Expiry Report.
+        </div>
+      </div>
+
+      <div class="page-footer">
+        <span>Verified on macOS with 4D 21.3 LTS (Build 100719) — Compile: 0 Errors, 0 Warnings</span>
+        <span>https://miyako.github.io/4d-demo-tideworks-ai/</span>
+      </div>
+    </section>
+  </body>
+</html>

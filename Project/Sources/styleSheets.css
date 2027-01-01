@@ -1,0 +1,185 @@
+/* TideWorks Maritime Design System Stylesheet */
+
+.brandTitle {
+	fontSize: 17;
+	fontWeight: bold;
+	stroke: #FFFFFF;
+}
+
+.brandSubtitle {
+	fontSize: 11;
+	stroke: #93C5FD;
+}
+
+.pageHeading {
+	fontSize: 18;
+	fontWeight: bold;
+}
+
+.sectionHeading {
+	fontSize: 13;
+	fontWeight: bold;
+}
+
+.fieldLabel {
+	fontSize: 11;
+	fontWeight: bold;
+}
+
+.bodyText {
+	fontSize: 12;
+}
+
+.captionText {
+	fontSize: 11;
+}
+
+.kpiValue {
+	fontSize: 14;
+	fontWeight: bold;
+}
+
+.kpiLabel {
+	fontSize: 11;
+	fontWeight: bold;
+}
+
+.navBtn {
+	fontSize: 12;
+	fontWeight: bold;
+	textAlign: left;
+}
+
+.actionBtn {
+	fontSize: 12;
+	fontWeight: bold;
+	textAlign: center;
+}
+
+.secondaryBtn {
+	fontSize: 12;
+	textAlign: center;
+}
+
+.dataGrid {
+	fontSize: 12;
+	verticalAlign: middle;
+}
+
+@media (prefers-color-scheme: light) {
+	.canvasBg {
+		fill: #F4F6F9;
+		stroke: #F4F6F9;
+	}
+	.cardSurface {
+		fill: #FFFFFF;
+		stroke: #CBD5E1;
+	}
+	.subtleSurface {
+		fill: #F8FAFC;
+		stroke: #E2E8F0;
+	}
+	.railSurface {
+		fill: #0B1F3A;
+		stroke: #0B1F3A;
+	}
+	.topbarSurface {
+		fill: #0F294A;
+		stroke: #0B1F3A;
+	}
+	.tourBanner {
+		fill: #FEF3C7;
+		stroke: #D97706;
+	}
+	.tourText {
+		fontSize: 12;
+		stroke: #78350F;
+	}
+	.pageHeading {
+		stroke: #0F172A;
+	}
+	.sectionHeading {
+		stroke: #0F172A;
+	}
+	.fieldLabel {
+		stroke: #475569;
+	}
+	.bodyText {
+		stroke: #1E293B;
+	}
+	.captionText {
+		stroke: #64748B;
+	}
+	.kpiValue {
+		stroke: #0B1F3A;
+	}
+	.kpiLabel {
+		stroke: #475569;
+	}
+	.dataGrid {
+		fill: #FFFFFF;
+		alternateFill: #F8FAFC;
+		stroke: #0F172A;
+		horizontalLineStroke: #E2E8F0;
+		verticalLineStroke: #E2E8F0;
+	}
+}
+
+@media (prefers-color-scheme: dark) {
+	.canvasBg {
+		fill: #0F172A;
+		stroke: #0F172A;
+	}
+	.cardSurface {
+		fill: #1E293B;
+		stroke: #334155;
+	}
+	.subtleSurface {
+		fill: #162033;
+		stroke: #334155;
+	}
+	.railSurface {
+		fill: #071120;
+		stroke: #1E293B;
+	}
+	.topbarSurface {
+		fill: #0B192E;
+		stroke: #1E293B;
+	}
+	.tourBanner {
+		fill: #451A03;
+		stroke: #D97706;
+	}
+	.tourText {
+		fontSize: 12;
+		stroke: #FDE68A;
+	}
+	.pageHeading {
+		stroke: #F8FAFC;
+	}
+	.sectionHeading {
+		stroke: #F1F5F9;
+	}
+	.fieldLabel {
+		stroke: #94A3B8;
+	}
+	.bodyText {
+		stroke: #E2E8F0;
+	}
+	.captionText {
+		stroke: #94A3B8;
+	}
+	.kpiValue {
+		stroke: #F8FAFC;
+	}
+	.kpiLabel {
+		stroke: #94A3B8;
+	}
+	.dataGrid {
+		fill: #1E293B;
+		alternateFill: #162033;
+		stroke: #F1F5F9;
+		horizontalLineStroke: #334155;
+		verticalLineStroke: #334155;
+	}
+}

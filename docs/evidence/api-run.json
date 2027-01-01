@@ -1,0 +1,50 @@
+{
+	"weather": {
+		"live": true,
+		"statusCode": 200,
+		"summary": "Wind 7.2 kt (gusts 12.1 kt), 6.8 C, 999 hPa",
+		"data": {
+			"ok": true,
+			"windKnots": 7.2,
+			"gustKnots": 12.1,
+			"windDirectionDeg": 260,
+			"tempC": 6.8,
+			"pressureHpa": 999,
+			"liftHighWindCaution": false
+		}
+	},
+	"marine": {
+		"live": true,
+		"statusCode": 200,
+		"summary": "Wave 0.92m, swell 0.44m @ 5.6s",
+		"data": {
+			"ok": true,
+			"waveHeightM": 0.92,
+			"swellHeightM": 0.44,
+			"wavePeriodS": 5.6
+		}
+	},
+	"fx": {
+		"live": true,
+		"statusCode": 200,
+		"summary": "1 GBP = 1.201 EUR | 1.271 USD | 12.72 NOK",
+		"data": {
+			"ok": true,
+			"base": "GBP",
+			"rateDate": "2026-12-31",
+			"rates": {
+				"GBP": 1,
+				"EUR": 1.2005,
+				"USD": 1.2707,
+				"NOK": 12.7167,
+				"CHF": 1.1055
+			}
+		}
+	},
+	"holidays": {
+		"live": true,
+		"statusCode": 200,
+		"summary": "13 UK bank holidays cached for 2027 peak berth calendar",
+		"count": 13
+	}
+}

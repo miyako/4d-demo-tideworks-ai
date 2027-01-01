@@ -1,0 +1,4033 @@
+{
+  "$4d": {
+    "version": "1",
+    "kind": "form"
+  },
+  "windowTitle": "TideWorks \u2014 Bluehaven Marina & Boatyard Operations",
+  "destination": "detailScreen",
+  "width": 1280,
+  "height": 800,
+  "windowSizingX": "fixed",
+  "windowSizingY": "fixed",
+  "rightMargin": 0,
+  "bottomMargin": 0,
+  "events": [
+    "onLoad",
+    "onTimer",
+    "onClick",
+    "onSelectionChange",
+    "onDoubleClick",
+    "onDataChange",
+    "onPageChange",
+    "onUnload"
+  ],
+  "method": "method.4dm",
+  "pages": [
+    {
+      "objects": {
+        "canvasBg": {
+          "type": "rectangle",
+          "top": 0,
+          "left": 208,
+          "width": 1072,
+          "height": 800,
+          "class": "canvasBg"
+        },
+        "railBg": {
+          "type": "rectangle",
+          "top": 0,
+          "left": 0,
+          "width": 208,
+          "height": 800,
+          "class": "railSurface"
+        },
+        "topbarBg": {
+          "type": "rectangle",
+          "top": 0,
+          "left": 208,
+          "width": 1072,
+          "height": 56,
+          "class": "topbarSurface"
+        },
+        "brandTitle": {
+          "type": "text",
+          "top": 14,
+          "left": 16,
+          "width": 176,
+          "height": 22,
+          "text": "TIDEWORKS",
+          "class": "brandTitle"
+        },
+        "brandSub": {
+          "type": "text",
+          "top": 36,
+          "left": 16,
+          "width": 176,
+          "height": 16,
+          "text": "Bluehaven Marina & Boatyard",
+          "class": "brandSubtitle"
+        },
+        "brandLoc": {
+          "type": "text",
+          "top": 52,
+          "left": 16,
+          "width": 176,
+          "height": 14,
+          "text": "50.15N 05.06W  |  VHF Ch 80",
+          "stroke": "#94A3B8",
+          "fontSize": 10
+        },
+        "navPage1": {
+          "type": "button",
+          "top": 82,
+          "left": 12,
+          "width": 184,
+          "height": 34,
+          "text": "1. Harbour Overview",
+          "class": "navBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "navPage2": {
+          "type": "button",
+          "top": 122,
+          "left": 12,
+          "width": 184,
+          "height": 34,
+          "text": "2. Berth Planner",
+          "class": "navBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "navPage3": {
+          "type": "button",
+          "top": 162,
+          "left": 12,
+          "width": 184,
+          "height": 34,
+          "text": "3. Vessel Register",
+          "class": "navBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "navPage4": {
+          "type": "button",
+          "top": 202,
+          "left": 12,
+          "width": 184,
+          "height": 34,
+          "text": "4. Boatyard & Works",
+          "class": "navBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "navPage5": {
+          "type": "button",
+          "top": 242,
+          "left": 12,
+          "width": 184,
+          "height": 34,
+          "text": "5. Fuel & Billing",
+          "class": "navBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "navPage6": {
+          "type": "button",
+          "top": 282,
+          "left": 12,
+          "width": 184,
+          "height": 34,
+          "text": "6. Search & Analytics",
+          "class": "navBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "navPage7": {
+          "type": "button",
+          "top": 322,
+          "left": 12,
+          "width": 184,
+          "height": 34,
+          "text": "7. Preferences",
+          "class": "navBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "activePagePill": {
+          "type": "input",
+          "top": 368,
+          "left": 14,
+          "width": 180,
+          "height": 18,
+          "dataSource": "Form.activePageLabel",
+          "enterable": false,
+          "focusable": false,
+          "borderStyle": "none",
+          "fill": "transparent",
+          "stroke": "#FDE68A",
+          "fontSize": 10,
+          "fontWeight": "bold",
+          "multiline": "no"
+        },
+        "railDocHdr": {
+          "type": "text",
+          "top": 404,
+          "left": 14,
+          "width": 180,
+          "height": 16,
+          "text": "NATIVE PDF EXPORTS",
+          "stroke": "#93C5FD",
+          "fontSize": 10,
+          "fontWeight": "bold"
+        },
+        "btnQuickBerthPdf": {
+          "type": "button",
+          "top": 426,
+          "left": 12,
+          "width": 184,
+          "height": 30,
+          "text": "Berth & Movement Plan",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnQuickSafetyPdf": {
+          "type": "button",
+          "top": 462,
+          "left": 12,
+          "width": 184,
+          "height": 30,
+          "text": "Safety & Expiry Report",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnQuickInvoicePdf": {
+          "type": "button",
+          "top": 498,
+          "left": 12,
+          "width": 184,
+          "height": 30,
+          "text": "Customer Invoice PDF",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnQuickWoPdf": {
+          "type": "button",
+          "top": 534,
+          "left": 12,
+          "width": 184,
+          "height": 30,
+          "text": "Boatyard Work Order",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "railThemeInfo": {
+          "type": "input",
+          "top": 742,
+          "left": 14,
+          "width": 180,
+          "height": 16,
+          "dataSource": "Form.railThemeLabel",
+          "enterable": false,
+          "focusable": false,
+          "borderStyle": "none",
+          "fill": "transparent",
+          "stroke": "#CBD5E1",
+          "fontSize": 10,
+          "multiline": "no"
+        },
+        "railDbInfo": {
+          "type": "input",
+          "top": 762,
+          "left": 14,
+          "width": 180,
+          "height": 16,
+          "dataSource": "Form.railDbSummary",
+          "enterable": false,
+          "focusable": false,
+          "borderStyle": "none",
+          "fill": "transparent",
+          "stroke": "#94A3B8",
+          "fontSize": 10,
+          "multiline": "no"
+        },
+        "hdrPageTitle": {
+          "type": "input",
+          "top": 8,
+          "left": 222,
+          "width": 292,
+          "height": 22,
+          "dataSource": "Form.pageHeading",
+          "enterable": false,
+          "focusable": false,
+          "borderStyle": "none",
+          "fill": "transparent",
+          "stroke": "#FFFFFF",
+          "fontSize": 15,
+          "fontWeight": "bold",
+          "multiline": "no"
+        },
+        "hdrSubLabel": {
+          "type": "text",
+          "top": 31,
+          "left": 222,
+          "width": 292,
+          "height": 15,
+          "text": "Spring Bank Holiday Watch  |  2027-05-28",
+          "stroke": "#93C5FD",
+          "fontSize": 10,
+          "fontWeight": "bold"
+        },
+        "hdrWeather": {
+          "type": "input",
+          "top": 9,
+          "left": 520,
+          "width": 350,
+          "height": 18,
+          "dataSource": "Form.weatherPill",
+          "enterable": false,
+          "focusable": false,
+          "borderStyle": "none",
+          "fill": "transparent",
+          "stroke": "#FDE68A",
+          "fontSize": 10,
+          "fontWeight": "bold",
+          "multiline": "no"
+        },
+        "hdrHolds": {
+          "type": "input",
+          "top": 29,
+          "left": 520,
+          "width": 350,
+          "height": 18,
+          "dataSource": "Form.holdsPill",
+          "enterable": false,
+          "focusable": false,
+          "borderStyle": "none",
+          "fill": "transparent",
+          "stroke": "#E2E8F0",
+          "fontSize": 10,
+          "multiline": "no"
+        },
+        "quickSearchInput": {
+          "type": "input",
+          "top": 14,
+          "left": 878,
+          "width": 174,
+          "height": 24,
+          "dataSource": "Form.quickSearchText",
+          "class": "bodyText",
+          "events": [
+            "onDataChange"
+          ],
+          "placeholder": "Quick search fleet & refs...",
+          "multiline": "no"
+        },
+        "btnQuickSearch": {
+          "type": "button",
+          "top": 13,
+          "left": 1058,
+          "width": 56,
+          "height": 26,
+          "text": "Find",
+          "class": "actionBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnToggleTutorial": {
+          "type": "button",
+          "top": 13,
+          "left": 1122,
+          "width": 146,
+          "height": 26,
+          "text": "Guided Tutorial",
+          "class": "actionBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "statusStripBg": {
+          "type": "rectangle",
+          "top": 64,
+          "left": 220,
+          "width": 1048,
+          "height": 50,
+          "class": "subtleSurface",
+          "borderRadius": 6
+        },
+        "statusStripTitle": {
+          "type": "text",
+          "top": 70,
+          "left": 232,
+          "width": 180,
+          "height": 15,
+          "text": "OPERATIONAL LOG",
+          "class": "fieldLabel",
+          "textAlign": "left"
+        },
+        "statusStripMsg": {
+          "type": "input",
+          "top": 87,
+          "left": 232,
+          "width": 1024,
+          "height": 20,
+          "dataSource": "Form.lastActionBanner",
+          "class": "bodyText",
+          "textAlign": "left",
+          "enterable": false,
+          "focusable": false,
+          "borderStyle": "none",
+          "fill": "transparent",
+          "multiline": "no"
+        },
+        "tutBg": {
+          "type": "rectangle",
+          "top": 62,
+          "left": 220,
+          "width": 1048,
+          "height": 56,
+          "class": "tourBanner",
+          "borderRadius": 6
+        },
+        "tutStepTitle": {
+          "type": "input",
+          "top": 66,
+          "left": 232,
+          "width": 588,
+          "height": 18,
+          "dataSource": "Form.tutStepTitle",
+          "class": "sectionHeading",
+          "textAlign": "left",
+          "enterable": false,
+          "focusable": false,
+          "borderStyle": "none",
+          "fill": "transparent",
+          "multiline": "no"
+        },
+        "tutStepBody": {
+          "type": "input",
+          "top": 84,
+          "left": 232,
+          "width": 588,
+          "height": 30,
+          "dataSource": "Form.tutStepBody",
+          "class": "tourText",
+          "textAlign": "left",
+          "enterable": false,
+          "focusable": false,
+          "borderStyle": "none",
+          "fill": "transparent",
+          "multiline": "yes"
+        },
+        "btnTutPrev": {
+          "type": "button",
+          "top": 75,
+          "left": 828,
+          "width": 72,
+          "height": 28,
+          "text": "< Back",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnTutRun": {
+          "type": "button",
+          "top": 75,
+          "left": 906,
+          "width": 134,
+          "height": 28,
+          "text": "Run Demo Step",
+          "class": "actionBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnTutNext": {
+          "type": "button",
+          "top": 75,
+          "left": 1046,
+          "width": 72,
+          "height": 28,
+          "text": "Next >",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnTutReset": {
+          "type": "button",
+          "top": 75,
+          "left": 1124,
+          "width": 72,
+          "height": 28,
+          "text": "Restart",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnTutClose": {
+          "type": "button",
+          "top": 75,
+          "left": 1202,
+          "width": 56,
+          "height": 28,
+          "text": "Hide",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        }
+      }
+    },
+    {
+      "objects": {
+        "kpi1Bg": {
+          "type": "rectangle",
+          "top": 126,
+          "left": 220,
+          "width": 200,
+          "height": 56,
+          "class": "cardSurface",
+          "borderRadius": 6
+        },
+        "kpi1Lbl": {
+          "type": "text",
+          "top": 132,
+          "left": 230,
+          "width": 180,
+          "height": 15,
+          "text": "BERTH OCCUPANCY",
+          "class": "kpiLabel",
+          "textAlign": "left"
+        },
+        "kpi1Val": {
+          "type": "input",
+          "top": 152,
+          "left": 230,
+          "width": 180,
+          "height": 22,
+          "dataSource": "Form.kpiCard1",
+          "class": "kpiValue",
+          "textAlign": "left",
+          "enterable": false,
+          "focusable": false,
+          "borderStyle": "none",
+          "fill": "transparent",
+          "multiline": "no"
+        },
+        "kpi2Bg": {
+          "type": "rectangle",
+          "top": 126,
+          "left": 432,
+          "width": 200,
+          "height": 56,
+          "class": "cardSurface",
+          "borderRadius": 6
+        },
+        "kpi2Lbl": {
+          "type": "text",
+          "top": 132,
+          "left": 442,
+          "width": 180,
+          "height": 15,
+          "text": "VISITOR ENQUIRIES",
+          "class": "kpiLabel",
+          "textAlign": "left"
+        },
+        "kpi2Val": {
+          "type": "input",
+          "top": 152,
+          "left": 442,
+          "width": 180,
+          "height": 22,
+          "dataSource": "Form.kpiCard2",
+          "class": "kpiValue",
+          "textAlign": "left",
+          "enterable": false,
+          "focusable": false,
+          "borderStyle": "none",
+          "fill": "transparent",
+          "multiline": "no"
+        },
+        "kpi3Bg": {
+          "type": "rectangle",
+          "top": 126,
+          "left": 644,
+          "width": 200,
+          "height": 56,
+          "class": "cardSurface",
+          "borderRadius": 6
+        },
+        "kpi3Lbl": {
+          "type": "text",
+          "top": 132,
+          "left": 654,
+          "width": 180,
+          "height": 15,
+          "text": "DEPARTURE HOLDS",
+          "class": "kpiLabel",
+          "textAlign": "left"
+        },
+        "kpi3Val": {
+          "type": "input",
+          "top": 152,
+          "left": 654,
+          "width": 180,
+          "height": 22,
+          "dataSource": "Form.kpiCard3",
+          "class": "kpiValue",
+          "textAlign": "left",
+          "enterable": false,
+          "focusable": false,
+          "borderStyle": "none",
+          "fill": "transparent",
+          "multiline": "no"
+        },
+        "kpi4Bg": {
+          "type": "rectangle",
+          "top": 126,
+          "left": 856,
+          "width": 200,
+          "height": 56,
+          "class": "cardSurface",
+          "borderRadius": 6
+        },
+        "kpi4Lbl": {
+          "type": "text",
+          "top": 132,
+          "left": 866,
+          "width": 180,
+          "height": 15,
+          "text": "BOATYARD WORKLOAD",
+          "class": "kpiLabel",
+          "textAlign": "left"
+        },
+        "kpi4Val": {
+          "type": "input",
+          "top": 152,
+          "left": 866,
+          "width": 180,
+          "height": 22,
+          "dataSource": "Form.kpiCard4",
+          "class": "kpiValue",
+          "textAlign": "left",
+          "enterable": false,
+          "focusable": false,
+          "borderStyle": "none",
+          "fill": "transparent",
+          "multiline": "no"
+        },
+        "kpi5Bg": {
+          "type": "rectangle",
+          "top": 126,
+          "left": 1068,
+          "width": 200,
+          "height": 56,
+          "class": "cardSurface",
+          "borderRadius": 6
+        },
+        "kpi5Lbl": {
+          "type": "text",
+          "top": 132,
+          "left": 1078,
+          "width": 180,
+          "height": 15,
+          "text": "UNBILLED DELIVERED",
+          "class": "kpiLabel",
+          "textAlign": "left"
+        },
+        "kpi5Val": {
+          "type": "input",
+          "top": 152,
+          "left": 1078,
+          "width": 180,
+          "height": 22,
+          "dataSource": "Form.kpiCard5",
+          "class": "kpiValue",
+          "textAlign": "left",
+          "enterable": false,
+          "focusable": false,
+          "borderStyle": "none",
+          "fill": "transparent",
+          "multiline": "no"
+        },
+        "mapCard": {
+          "type": "rectangle",
+          "top": 190,
+          "left": 220,
+          "width": 688,
+          "height": 368,
+          "class": "cardSurface",
+          "borderRadius": 6
+        },
+        "harbourMapPic": {
+          "type": "input",
+          "top": 194,
+          "left": 224,
+          "width": 680,
+          "height": 360,
+          "dataSource": "Form.harbourMapPicture",
+          "dataSourceTypeHint": "picture",
+          "pictureFormat": "proportionalCenter",
+          "enterable": false,
+          "focusable": false,
+          "contextMenu": "none",
+          "borderStyle": "none",
+          "fill": "transparent"
+        },
+        "wxCard": {
+          "type": "rectangle",
+          "top": 190,
+          "left": 918,
+          "width": 350,
+          "height": 368,
+          "class": "cardSurface",
+          "borderRadius": 6
+        },
+        "wxTitle": {
+          "type": "text",
+          "top": 200,
+          "left": 932,
+          "width": 320,
+          "height": 18,
+          "text": "MARINE TELEMETRY & FX BRIEF",
+          "class": "sectionHeading",
+          "textAlign": "left"
+        },
+        "wxBody": {
+          "type": "input",
+          "top": 224,
+          "left": 932,
+          "width": 322,
+          "height": 286,
+          "dataSource": "Form.overviewWeatherBody",
+          "class": "bodyText",
+          "textAlign": "left",
+          "enterable": false,
+          "focusable": false,
+          "borderStyle": "none",
+          "fill": "transparent",
+          "multiline": "yes"
+        },
+        "btnOverviewRefreshApi": {
+          "type": "button",
+          "top": 518,
+          "left": 932,
+          "width": 322,
+          "height": 30,
+          "text": "Refresh Live Marine, FX & Holiday APIs",
+          "class": "actionBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "ovMovHdr": {
+          "type": "text",
+          "top": 566,
+          "left": 222,
+          "width": 570,
+          "height": 18,
+          "text": "ACTIVE BERTHS, ARRIVALS & ENQUIRIES",
+          "class": "sectionHeading",
+          "textAlign": "left"
+        },
+        "lbOverviewMovements": {
+          "type": "listbox",
+          "listboxType": "collection",
+          "top": 586,
+          "left": 220,
+          "width": 580,
+          "height": 200,
+          "dataSource": "Form.overviewReservations",
+          "resizingMode": "legacy",
+          "selectionMode": "single",
+          "rowHeight": "28px",
+          "headerHeight": "24px",
+          "scrollbarHorizontal": "hidden",
+          "class": "dataGrid",
+          "events": [
+            "onSelectionChange"
+          ],
+          "columns": [
+            {
+              "name": "ovColBerth",
+              "dataSource": "This.berthCode",
+              "width": 68,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "ovColBerthHdr",
+                "text": "Berth"
+              }
+            },
+            {
+              "name": "ovColVessel",
+              "dataSource": "This.vesselName",
+              "width": 156,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "ovColVesselHdr",
+                "text": "Vessel"
+              }
+            },
+            {
+              "name": "ovColHull",
+              "dataSource": "This.hullType",
+              "width": 92,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "ovColHullHdr",
+                "text": "Hull"
+              }
+            },
+            {
+              "name": "ovColStay",
+              "dataSource": "This.stayWindow",
+              "width": 164,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "ovColStayHdr",
+                "text": "Stay Window"
+              }
+            },
+            {
+              "name": "ovColStat",
+              "dataSource": "This.status",
+              "width": 84,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "ovColStatHdr",
+                "text": "Status"
+              }
+            }
+          ]
+        },
+        "ovAlertHdr": {
+          "type": "text",
+          "top": 566,
+          "left": 814,
+          "width": 450,
+          "height": 18,
+          "text": "ESCALATED SAFETY & EXPIRY HOLDS",
+          "class": "sectionHeading",
+          "textAlign": "left"
+        },
+        "lbOverviewAlerts": {
+          "type": "listbox",
+          "listboxType": "collection",
+          "top": 586,
+          "left": 812,
+          "width": 456,
+          "height": 200,
+          "dataSource": "Form.overviewAlerts",
+          "resizingMode": "legacy",
+          "selectionMode": "single",
+          "rowHeight": "28px",
+          "headerHeight": "24px",
+          "scrollbarHorizontal": "hidden",
+          "class": "dataGrid",
+          "events": [
+            "onSelectionChange"
+          ],
+          "columns": [
+            {
+              "name": "alColVessel",
+              "dataSource": "This.vesselName",
+              "width": 134,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "alColVesselHdr",
+                "text": "Vessel"
+              }
+            },
+            {
+              "name": "alColDoc",
+              "dataSource": "This.docType",
+              "width": 122,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "alColDocHdr",
+                "text": "Document"
+              }
+            },
+            {
+              "name": "alColStat",
+              "dataSource": "This.status",
+              "width": 98,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "alColStatHdr",
+                "text": "Status"
+              }
+            },
+            {
+              "name": "alColExp",
+              "dataSource": "This.expiresText",
+              "width": 86,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "alColExpHdr",
+                "text": "Expires"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "objects": {
+        "planCtrlBg": {
+          "type": "rectangle",
+          "top": 126,
+          "left": 220,
+          "width": 1048,
+          "height": 68,
+          "class": "cardSurface",
+          "borderRadius": 6
+        },
+        "planVesselLbl": {
+          "type": "text",
+          "top": 132,
+          "left": 232,
+          "width": 180,
+          "height": 15,
+          "text": "VISITING / ANNUAL VESSEL",
+          "class": "fieldLabel",
+          "textAlign": "left"
+        },
+        "ddPlanVessel": {
+          "type": "dropdown",
+          "top": 150,
+          "left": 232,
+          "width": 226,
+          "height": 26,
+          "dataSource": "Form.ddPlanVessel",
+          "dataSourceTypeHint": "object",
+          "events": [
+            "onClick"
+          ]
+        },
+        "planStartLbl": {
+          "type": "text",
+          "top": 132,
+          "left": 468,
+          "width": 96,
+          "height": 15,
+          "text": "ARRIVAL",
+          "class": "fieldLabel",
+          "textAlign": "left"
+        },
+        "planStartInput": {
+          "type": "input",
+          "top": 152,
+          "left": 468,
+          "width": 96,
+          "height": 22,
+          "dataSource": "Form.planStartText",
+          "class": "bodyText",
+          "events": [
+            "onDataChange"
+          ],
+          "multiline": "no"
+        },
+        "planEndLbl": {
+          "type": "text",
+          "top": 132,
+          "left": 574,
+          "width": 96,
+          "height": 15,
+          "text": "DEPARTURE",
+          "class": "fieldLabel",
+          "textAlign": "left"
+        },
+        "planEndInput": {
+          "type": "input",
+          "top": 152,
+          "left": 574,
+          "width": 96,
+          "height": 22,
+          "dataSource": "Form.planEndText",
+          "class": "bodyText",
+          "events": [
+            "onDataChange"
+          ],
+          "multiline": "no"
+        },
+        "planMarginsInfo": {
+          "type": "input",
+          "top": 131,
+          "left": 682,
+          "width": 574,
+          "height": 16,
+          "dataSource": "Form.planMarginsLabel",
+          "class": "captionText",
+          "textAlign": "left",
+          "enterable": false,
+          "focusable": false,
+          "borderStyle": "none",
+          "fill": "transparent",
+          "multiline": "no"
+        },
+        "btnEvaluateBerths": {
+          "type": "button",
+          "top": 152,
+          "left": 682,
+          "width": 168,
+          "height": 28,
+          "text": "Evaluate Suitability",
+          "class": "actionBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnReserveSelected": {
+          "type": "button",
+          "top": 152,
+          "left": 858,
+          "width": 196,
+          "height": 28,
+          "text": "Reserve Selected Berth",
+          "class": "actionBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnLoadCatDemo": {
+          "type": "button",
+          "top": 152,
+          "left": 1062,
+          "width": 194,
+          "height": 28,
+          "text": "Catamaran Weekend Demo",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "tlCard": {
+          "type": "rectangle",
+          "top": 202,
+          "left": 220,
+          "width": 656,
+          "height": 354,
+          "class": "cardSurface",
+          "borderRadius": 6
+        },
+        "berthTimelinePic": {
+          "type": "input",
+          "top": 206,
+          "left": 224,
+          "width": 648,
+          "height": 346,
+          "dataSource": "Form.berthTimelinePicture",
+          "dataSourceTypeHint": "picture",
+          "pictureFormat": "proportionalCenter",
+          "enterable": false,
+          "focusable": false,
+          "contextMenu": "none",
+          "borderStyle": "none",
+          "fill": "transparent"
+        },
+        "suitCard": {
+          "type": "rectangle",
+          "top": 202,
+          "left": 886,
+          "width": 382,
+          "height": 354,
+          "class": "cardSurface",
+          "borderRadius": 6
+        },
+        "suitHdr": {
+          "type": "text",
+          "top": 210,
+          "left": 898,
+          "width": 358,
+          "height": 16,
+          "text": "BERTH SUITABILITY & WIDTH CHECK",
+          "class": "sectionHeading",
+          "textAlign": "left"
+        },
+        "suitSum": {
+          "type": "input",
+          "top": 228,
+          "left": 898,
+          "width": 358,
+          "height": 28,
+          "dataSource": "Form.suitabilitySummaryText",
+          "class": "captionText",
+          "textAlign": "left",
+          "enterable": false,
+          "focusable": false,
+          "borderStyle": "none",
+          "fill": "transparent",
+          "multiline": "yes"
+        },
+        "lbSuitability": {
+          "type": "listbox",
+          "listboxType": "collection",
+          "top": 258,
+          "left": 894,
+          "width": 366,
+          "height": 250,
+          "dataSource": "Form.suitabilityRows",
+          "resizingMode": "legacy",
+          "selectionMode": "single",
+          "rowHeight": "28px",
+          "headerHeight": "24px",
+          "scrollbarHorizontal": "hidden",
+          "class": "dataGrid",
+          "events": [
+            "onSelectionChange"
+          ],
+          "columns": [
+            {
+              "name": "suColCode",
+              "dataSource": "This.code",
+              "width": 56,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "suColCodeHdr",
+                "text": "Berth"
+              }
+            },
+            {
+              "name": "suColBeam",
+              "dataSource": "String(This.maxBeamM)+\"m\"",
+              "width": 72,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "right",
+              "header": {
+                "name": "suColBeamHdr",
+                "text": "Max Beam"
+              }
+            },
+            {
+              "name": "suColFit",
+              "dataSource": "This.statusBadge",
+              "width": 92,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "suColFitHdr",
+                "text": "Result"
+              }
+            },
+            {
+              "name": "suColRate",
+              "dataSource": "\"\u00a3\"+String(This.dailyRateGBP)",
+              "width": 58,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "right",
+              "header": {
+                "name": "suColRateHdr",
+                "text": "Daily"
+              }
+            },
+            {
+              "name": "suColPwr",
+              "dataSource": "String(This.shorePowerAmps)+\"A\"",
+              "width": 68,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "right",
+              "header": {
+                "name": "suColPwrHdr",
+                "text": "Power"
+              }
+            }
+          ],
+          "currentItemSource": "Form.selectedSuitabilityItem"
+        },
+        "suitDetail": {
+          "type": "input",
+          "top": 514,
+          "left": 898,
+          "width": 358,
+          "height": 36,
+          "dataSource": "Form.suitabilityDetailText",
+          "class": "captionText",
+          "textAlign": "left",
+          "enterable": false,
+          "focusable": false,
+          "borderStyle": "none",
+          "fill": "transparent",
+          "multiline": "yes"
+        },
+        "resListHdr": {
+          "type": "text",
+          "top": 564,
+          "left": 222,
+          "width": 650,
+          "height": 18,
+          "text": "RESERVATIONS & VISITOR ENQUIRIES",
+          "class": "sectionHeading",
+          "textAlign": "left"
+        },
+        "lbPlannerReservations": {
+          "type": "listbox",
+          "listboxType": "collection",
+          "top": 584,
+          "left": 220,
+          "width": 656,
+          "height": 202,
+          "dataSource": "Form.plannerReservations",
+          "resizingMode": "legacy",
+          "selectionMode": "single",
+          "rowHeight": "28px",
+          "headerHeight": "24px",
+          "scrollbarHorizontal": "hidden",
+          "class": "dataGrid",
+          "events": [
+            "onSelectionChange"
+          ],
+          "columns": [
+            {
+              "name": "prColRef",
+              "dataSource": "This.resRef",
+              "width": 112,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "prColRefHdr",
+                "text": "Booking Ref"
+              }
+            },
+            {
+              "name": "prColBerth",
+              "dataSource": "This.berthCode",
+              "width": 74,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "prColBerthHdr",
+                "text": "Berth"
+              }
+            },
+            {
+              "name": "prColVes",
+              "dataSource": "This.vesselName",
+              "width": 134,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "prColVesHdr",
+                "text": "Vessel"
+              }
+            },
+            {
+              "name": "prColHull",
+              "dataSource": "This.hullType",
+              "width": 76,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "prColHullHdr",
+                "text": "Hull"
+              }
+            },
+            {
+              "name": "prColStay",
+              "dataSource": "This.stayText",
+              "width": 150,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "prColStayHdr",
+                "text": "Stay Dates"
+              }
+            },
+            {
+              "name": "prColSt",
+              "dataSource": "This.resStatus",
+              "width": 94,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "prColStHdr",
+                "text": "Status"
+              }
+            }
+          ],
+          "currentItemSource": "Form.selectedPlannerRes"
+        },
+        "actCard": {
+          "type": "rectangle",
+          "top": 564,
+          "left": 886,
+          "width": 382,
+          "height": 222,
+          "class": "cardSurface",
+          "borderRadius": 6
+        },
+        "actHdr": {
+          "type": "text",
+          "top": 572,
+          "left": 898,
+          "width": 358,
+          "height": 16,
+          "text": "ARRIVAL, BERTH MOVE & DEPARTURE GATE",
+          "class": "sectionHeading",
+          "textAlign": "left"
+        },
+        "actInfo": {
+          "type": "input",
+          "top": 590,
+          "left": 898,
+          "width": 358,
+          "height": 52,
+          "dataSource": "Form.selResSummaryText",
+          "class": "captionText",
+          "textAlign": "left",
+          "enterable": false,
+          "focusable": false,
+          "borderStyle": "none",
+          "fill": "transparent",
+          "multiline": "yes"
+        },
+        "btnRecordArrival": {
+          "type": "button",
+          "top": 646,
+          "left": 898,
+          "width": 116,
+          "height": 28,
+          "text": "Check-In Arrival",
+          "class": "actionBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "ddMoveBerth": {
+          "type": "dropdown",
+          "top": 647,
+          "left": 1020,
+          "width": 96,
+          "height": 26,
+          "dataSource": "Form.ddMoveBerth",
+          "dataSourceTypeHint": "object",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnMoveBerth": {
+          "type": "button",
+          "top": 646,
+          "left": 1122,
+          "width": 134,
+          "height": 28,
+          "text": "Move to Berth",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnRecordDeparture": {
+          "type": "button",
+          "top": 680,
+          "left": 898,
+          "width": 174,
+          "height": 28,
+          "text": "Depart (Enforce Holds)",
+          "class": "actionBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnOverrideDeparture": {
+          "type": "button",
+          "top": 680,
+          "left": 1080,
+          "width": 176,
+          "height": 28,
+          "text": "Authorised Override",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "ovByLbl": {
+          "type": "text",
+          "top": 714,
+          "left": 898,
+          "width": 70,
+          "height": 15,
+          "text": "Officer:",
+          "class": "fieldLabel",
+          "textAlign": "left"
+        },
+        "ovByIn": {
+          "type": "input",
+          "top": 713,
+          "left": 970,
+          "width": 286,
+          "height": 20,
+          "dataSource": "Form.overrideByInput",
+          "class": "bodyText",
+          "events": [
+            "onDataChange"
+          ],
+          "multiline": "no"
+        },
+        "ovRsnLbl": {
+          "type": "text",
+          "top": 740,
+          "left": 898,
+          "width": 70,
+          "height": 15,
+          "text": "Reason:",
+          "class": "fieldLabel",
+          "textAlign": "left"
+        },
+        "ovRsnIn": {
+          "type": "input",
+          "top": 739,
+          "left": 970,
+          "width": 286,
+          "height": 36,
+          "dataSource": "Form.overrideReasonInput",
+          "class": "bodyText",
+          "events": [
+            "onDataChange"
+          ],
+          "multiline": "yes"
+        }
+      }
+    },
+    {
+      "objects": {
+        "vesLeftCard": {
+          "type": "rectangle",
+          "top": 126,
+          "left": 220,
+          "width": 456,
+          "height": 660,
+          "class": "cardSurface",
+          "borderRadius": 6
+        },
+        "vesHdr": {
+          "type": "text",
+          "top": 136,
+          "left": 232,
+          "width": 260,
+          "height": 18,
+          "text": "VESSEL REGISTER (22 FLEET)",
+          "class": "sectionHeading",
+          "textAlign": "left"
+        },
+        "vesFilterIn": {
+          "type": "input",
+          "top": 160,
+          "left": 232,
+          "width": 316,
+          "height": 24,
+          "dataSource": "Form.vesselFilterText",
+          "class": "bodyText",
+          "events": [
+            "onDataChange"
+          ],
+          "placeholder": "Filter by vessel, reg, hull or owner...",
+          "multiline": "no"
+        },
+        "btnFilterVessels": {
+          "type": "button",
+          "top": 159,
+          "left": 556,
+          "width": 108,
+          "height": 26,
+          "text": "Filter",
+          "class": "actionBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "lbVessels": {
+          "type": "listbox",
+          "listboxType": "collection",
+          "top": 194,
+          "left": 230,
+          "width": 436,
+          "height": 580,
+          "dataSource": "Form.vesselRows",
+          "resizingMode": "legacy",
+          "selectionMode": "single",
+          "rowHeight": "28px",
+          "headerHeight": "24px",
+          "scrollbarHorizontal": "hidden",
+          "class": "dataGrid",
+          "events": [
+            "onSelectionChange"
+          ],
+          "columns": [
+            {
+              "name": "vrColName",
+              "dataSource": "This.name",
+              "width": 142,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "vrColNameHdr",
+                "text": "Vessel Name"
+              }
+            },
+            {
+              "name": "vrColReg",
+              "dataSource": "This.registrationNo",
+              "width": 86,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "vrColRegHdr",
+                "text": "Reg No"
+              }
+            },
+            {
+              "name": "vrColHull",
+              "dataSource": "This.hullType",
+              "width": 68,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "vrColHullHdr",
+                "text": "Hull"
+              }
+            },
+            {
+              "name": "vrColDim",
+              "dataSource": "This.dimShort",
+              "width": 82,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "right",
+              "header": {
+                "name": "vrColDimHdr",
+                "text": "LOA x Beam"
+              }
+            },
+            {
+              "name": "vrColGate",
+              "dataSource": "This.gateText",
+              "width": 42,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "center",
+              "header": {
+                "name": "vrColGateHdr",
+                "text": "Gate"
+              }
+            }
+          ],
+          "currentItemSource": "Form.selectedVesselRow"
+        },
+        "vesSpecCard": {
+          "type": "rectangle",
+          "top": 126,
+          "left": 688,
+          "width": 580,
+          "height": 176,
+          "class": "cardSurface",
+          "borderRadius": 6
+        },
+        "vesSpecTitle": {
+          "type": "input",
+          "top": 136,
+          "left": 702,
+          "width": 552,
+          "height": 20,
+          "dataSource": "Form.selVesselHeader",
+          "class": "sectionHeading",
+          "textAlign": "left",
+          "enterable": false,
+          "focusable": false,
+          "borderStyle": "none",
+          "fill": "transparent",
+          "multiline": "no"
+        },
+        "vesSpecBody": {
+          "type": "input",
+          "top": 158,
+          "left": 702,
+          "width": 552,
+          "height": 68,
+          "dataSource": "Form.selVesselSpecs",
+          "class": "bodyText",
+          "textAlign": "left",
+          "enterable": false,
+          "focusable": false,
+          "borderStyle": "none",
+          "fill": "transparent",
+          "multiline": "yes"
+        },
+        "vesNotesLbl": {
+          "type": "text",
+          "top": 230,
+          "left": 702,
+          "width": 130,
+          "height": 15,
+          "text": "HANDLING NOTES:",
+          "class": "fieldLabel",
+          "textAlign": "left"
+        },
+        "vesNotesIn": {
+          "type": "input",
+          "top": 248,
+          "left": 702,
+          "width": 412,
+          "height": 46,
+          "dataSource": "Form.selVesselHandling",
+          "class": "bodyText",
+          "events": [
+            "onDataChange"
+          ],
+          "multiline": "yes"
+        },
+        "btnSaveVesselNotes": {
+          "type": "button",
+          "top": 246,
+          "left": 1122,
+          "width": 134,
+          "height": 32,
+          "text": "Save Notes",
+          "class": "actionBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "vesDocCard": {
+          "type": "rectangle",
+          "top": 310,
+          "left": 688,
+          "width": 580,
+          "height": 246,
+          "class": "cardSurface",
+          "borderRadius": 6
+        },
+        "vesDocHdr": {
+          "type": "text",
+          "top": 320,
+          "left": 702,
+          "width": 320,
+          "height": 18,
+          "text": "MANDATORY SAFETY & COMPLIANCE",
+          "class": "sectionHeading",
+          "textAlign": "left"
+        },
+        "btnRunEscalation": {
+          "type": "button",
+          "top": 316,
+          "left": 1020,
+          "width": 126,
+          "height": 26,
+          "text": "Run Escalation",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnVesselSafetyPdf": {
+          "type": "button",
+          "top": 316,
+          "left": 1152,
+          "width": 104,
+          "height": 26,
+          "text": "Audit PDF",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "lbVesselSafetyDocs": {
+          "type": "listbox",
+          "listboxType": "collection",
+          "top": 348,
+          "left": 700,
+          "width": 556,
+          "height": 156,
+          "dataSource": "Form.selVesselDocs",
+          "resizingMode": "legacy",
+          "selectionMode": "single",
+          "rowHeight": "28px",
+          "headerHeight": "24px",
+          "scrollbarHorizontal": "hidden",
+          "class": "dataGrid",
+          "events": [
+            "onSelectionChange"
+          ],
+          "columns": [
+            {
+              "name": "sdColType",
+              "dataSource": "This.docType",
+              "width": 128,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "sdColTypeHdr",
+                "text": "Document Type"
+              }
+            },
+            {
+              "name": "sdColRef",
+              "dataSource": "This.referenceNo",
+              "width": 122,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "sdColRefHdr",
+                "text": "Certificate Ref"
+              }
+            },
+            {
+              "name": "sdColExp",
+              "dataSource": "This.expiresText",
+              "width": 92,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "sdColExpHdr",
+                "text": "Expires"
+              }
+            },
+            {
+              "name": "sdColStat",
+              "dataSource": "This.docStatus",
+              "width": 94,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "sdColStatHdr",
+                "text": "Status"
+              }
+            },
+            {
+              "name": "sdColGate",
+              "dataSource": "This.gateText",
+              "width": 104,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "sdColGateHdr",
+                "text": "Departure Gate"
+              }
+            }
+          ]
+        },
+        "ddDocType": {
+          "type": "dropdown",
+          "top": 514,
+          "left": 700,
+          "width": 156,
+          "height": 26,
+          "dataSource": "Form.ddDocType",
+          "dataSourceTypeHint": "object",
+          "events": [
+            "onClick"
+          ]
+        },
+        "newDocRefIn": {
+          "type": "input",
+          "top": 516,
+          "left": 864,
+          "width": 120,
+          "height": 22,
+          "dataSource": "Form.newDocRef",
+          "class": "bodyText",
+          "events": [
+            "onDataChange"
+          ],
+          "multiline": "no"
+        },
+        "newDocExpIn": {
+          "type": "input",
+          "top": 516,
+          "left": 992,
+          "width": 98,
+          "height": 22,
+          "dataSource": "Form.newDocExpiry",
+          "class": "bodyText",
+          "events": [
+            "onDataChange"
+          ],
+          "multiline": "no"
+        },
+        "btnRenewSafetyDoc": {
+          "type": "button",
+          "top": 514,
+          "left": 1098,
+          "width": 158,
+          "height": 28,
+          "text": "Log / Renew Cert",
+          "class": "actionBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "vesMovCard": {
+          "type": "rectangle",
+          "top": 564,
+          "left": 688,
+          "width": 580,
+          "height": 222,
+          "class": "cardSurface",
+          "borderRadius": 6
+        },
+        "vesMovHdr": {
+          "type": "text",
+          "top": 574,
+          "left": 702,
+          "width": 540,
+          "height": 18,
+          "text": "APPEND-ONLY HARBOUR MOVEMENT HISTORY",
+          "class": "sectionHeading",
+          "textAlign": "left"
+        },
+        "lbVesselMovements": {
+          "type": "listbox",
+          "listboxType": "collection",
+          "top": 596,
+          "left": 700,
+          "width": 556,
+          "height": 180,
+          "dataSource": "Form.selVesselMovements",
+          "resizingMode": "legacy",
+          "selectionMode": "single",
+          "rowHeight": "28px",
+          "headerHeight": "24px",
+          "scrollbarHorizontal": "hidden",
+          "class": "dataGrid",
+          "events": [
+            "onSelectionChange"
+          ],
+          "columns": [
+            {
+              "name": "vmColDate",
+              "dataSource": "This.dateText",
+              "width": 86,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "vmColDateHdr",
+                "text": "Date"
+              }
+            },
+            {
+              "name": "vmColTime",
+              "dataSource": "This.timeText",
+              "width": 68,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "vmColTimeHdr",
+                "text": "Time"
+              }
+            },
+            {
+              "name": "vmColKind",
+              "dataSource": "This.movementKind",
+              "width": 142,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "vmColKindHdr",
+                "text": "Movement Event"
+              }
+            },
+            {
+              "name": "vmColRoute",
+              "dataSource": "This.routeText",
+              "width": 94,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "vmColRouteHdr",
+                "text": "Berth Route"
+              }
+            },
+            {
+              "name": "vmColNote",
+              "dataSource": "This.notes",
+              "width": 150,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "vmColNoteHdr",
+                "text": "Audit Notes"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "objects": {
+        "yardSvgCard": {
+          "type": "rectangle",
+          "top": 126,
+          "left": 220,
+          "width": 568,
+          "height": 244,
+          "class": "cardSurface",
+          "borderRadius": 6
+        },
+        "yardBoardPic": {
+          "type": "input",
+          "top": 130,
+          "left": 224,
+          "width": 560,
+          "height": 236,
+          "dataSource": "Form.yardBoardPicture",
+          "dataSourceTypeHint": "picture",
+          "pictureFormat": "proportionalCenter",
+          "enterable": false,
+          "focusable": false,
+          "contextMenu": "none",
+          "borderStyle": "none",
+          "fill": "transparent"
+        },
+        "yardSchedCard": {
+          "type": "rectangle",
+          "top": 126,
+          "left": 798,
+          "width": 470,
+          "height": 244,
+          "class": "cardSurface",
+          "borderRadius": 6
+        },
+        "yardSchedHdr": {
+          "type": "text",
+          "top": 136,
+          "left": 812,
+          "width": 442,
+          "height": 18,
+          "text": "SCHEDULE LIFT-OUT, WASH OR STORAGE",
+          "class": "sectionHeading",
+          "textAlign": "left"
+        },
+        "ydVesLbl": {
+          "type": "text",
+          "top": 160,
+          "left": 812,
+          "width": 62,
+          "height": 15,
+          "text": "Vessel:",
+          "class": "fieldLabel",
+          "textAlign": "left"
+        },
+        "ddYardVessel": {
+          "type": "dropdown",
+          "top": 158,
+          "left": 878,
+          "width": 214,
+          "height": 26,
+          "dataSource": "Form.ddYardVessel",
+          "dataSourceTypeHint": "object",
+          "events": [
+            "onClick"
+          ]
+        },
+        "ddYardService": {
+          "type": "dropdown",
+          "top": 158,
+          "left": 1100,
+          "width": 156,
+          "height": 26,
+          "dataSource": "Form.ddYardService",
+          "dataSourceTypeHint": "object",
+          "events": [
+            "onClick"
+          ]
+        },
+        "ydResLbl": {
+          "type": "text",
+          "top": 194,
+          "left": 812,
+          "width": 62,
+          "height": 15,
+          "text": "Resource:",
+          "class": "fieldLabel",
+          "textAlign": "left"
+        },
+        "ddYardResource": {
+          "type": "dropdown",
+          "top": 192,
+          "left": 878,
+          "width": 148,
+          "height": 26,
+          "dataSource": "Form.ddYardResource",
+          "dataSourceTypeHint": "object",
+          "events": [
+            "onClick"
+          ]
+        },
+        "ydDateIn": {
+          "type": "input",
+          "top": 194,
+          "left": 1034,
+          "width": 96,
+          "height": 22,
+          "dataSource": "Form.yardDateText",
+          "class": "bodyText",
+          "events": [
+            "onDataChange"
+          ],
+          "multiline": "no"
+        },
+        "ydHourIn": {
+          "type": "input",
+          "top": 194,
+          "left": 1138,
+          "width": 54,
+          "height": 22,
+          "dataSource": "Form.yardStartHourText",
+          "class": "bodyText",
+          "events": [
+            "onDataChange"
+          ],
+          "multiline": "no"
+        },
+        "ydDurIn": {
+          "type": "input",
+          "top": 194,
+          "left": 1200,
+          "width": 56,
+          "height": 22,
+          "dataSource": "Form.yardDurationText",
+          "class": "bodyText",
+          "events": [
+            "onDataChange"
+          ],
+          "multiline": "no"
+        },
+        "btnCheckYardSlot": {
+          "type": "button",
+          "top": 228,
+          "left": 812,
+          "width": 132,
+          "height": 28,
+          "text": "Check Capacity",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnBookYardSlot": {
+          "type": "button",
+          "top": 228,
+          "left": 952,
+          "width": 142,
+          "height": 28,
+          "text": "Book Yard Slot",
+          "class": "actionBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnTestLiftConflict": {
+          "type": "button",
+          "top": 228,
+          "left": 1102,
+          "width": 154,
+          "height": 28,
+          "text": "Sat 09:00 Conflict",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "yardFeedback": {
+          "type": "input",
+          "top": 266,
+          "left": 812,
+          "width": 444,
+          "height": 94,
+          "dataSource": "Form.yardSlotFeedback",
+          "class": "bodyText",
+          "textAlign": "left",
+          "enterable": false,
+          "focusable": false,
+          "borderStyle": "none",
+          "fill": "transparent",
+          "multiline": "yes"
+        },
+        "woListCard": {
+          "type": "rectangle",
+          "top": 380,
+          "left": 220,
+          "width": 568,
+          "height": 406,
+          "class": "cardSurface",
+          "borderRadius": 6
+        },
+        "woListHdr": {
+          "type": "text",
+          "top": 390,
+          "left": 232,
+          "width": 540,
+          "height": 18,
+          "text": "BOATYARD WORK ORDERS & ESTIMATES",
+          "class": "sectionHeading",
+          "textAlign": "left"
+        },
+        "lbWorkOrders": {
+          "type": "listbox",
+          "listboxType": "collection",
+          "top": 414,
+          "left": 230,
+          "width": 548,
+          "height": 360,
+          "dataSource": "Form.workOrderRows",
+          "resizingMode": "legacy",
+          "selectionMode": "single",
+          "rowHeight": "28px",
+          "headerHeight": "24px",
+          "scrollbarHorizontal": "hidden",
+          "class": "dataGrid",
+          "events": [
+            "onSelectionChange"
+          ],
+          "columns": [
+            {
+              "name": "woColRef",
+              "dataSource": "This.woRef",
+              "width": 104,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "woColRefHdr",
+                "text": "WO Ref"
+              }
+            },
+            {
+              "name": "woColVes",
+              "dataSource": "This.vesselName",
+              "width": 136,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "woColVesHdr",
+                "text": "Vessel"
+              }
+            },
+            {
+              "name": "woColTrd",
+              "dataSource": "This.tradeCategory",
+              "width": 92,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "woColTrdHdr",
+                "text": "Trade"
+              }
+            },
+            {
+              "name": "woColSt",
+              "dataSource": "This.woStatus",
+              "width": 96,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "woColStHdr",
+                "text": "Status"
+              }
+            },
+            {
+              "name": "woColEst",
+              "dataSource": "This.estimateText",
+              "width": 104,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "right",
+              "header": {
+                "name": "woColEstHdr",
+                "text": "Estimate"
+              }
+            }
+          ],
+          "currentItemSource": "Form.selectedWoRow"
+        },
+        "woDeskCard": {
+          "type": "rectangle",
+          "top": 380,
+          "left": 798,
+          "width": 470,
+          "height": 406,
+          "class": "cardSurface",
+          "borderRadius": 6
+        },
+        "woDeskHdr": {
+          "type": "input",
+          "top": 390,
+          "left": 812,
+          "width": 444,
+          "height": 18,
+          "dataSource": "Form.selWoHeader",
+          "class": "sectionHeading",
+          "textAlign": "left",
+          "enterable": false,
+          "focusable": false,
+          "borderStyle": "none",
+          "fill": "transparent",
+          "multiline": "no"
+        },
+        "woDeskMeta": {
+          "type": "input",
+          "top": 410,
+          "left": 812,
+          "width": 444,
+          "height": 18,
+          "dataSource": "Form.selWoMeta",
+          "class": "captionText",
+          "textAlign": "left",
+          "enterable": false,
+          "focusable": false,
+          "borderStyle": "none",
+          "fill": "transparent",
+          "multiline": "no"
+        },
+        "lbWoLines": {
+          "type": "listbox",
+          "listboxType": "collection",
+          "top": 432,
+          "left": 810,
+          "width": 446,
+          "height": 174,
+          "dataSource": "Form.selWoLines",
+          "resizingMode": "legacy",
+          "selectionMode": "single",
+          "rowHeight": "28px",
+          "headerHeight": "24px",
+          "scrollbarHorizontal": "hidden",
+          "class": "dataGrid",
+          "events": [
+            "onSelectionChange"
+          ],
+          "columns": [
+            {
+              "name": "wlColKind",
+              "dataSource": "This.lineKind",
+              "width": 62,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "wlColKindHdr",
+                "text": "Kind"
+              }
+            },
+            {
+              "name": "wlColCode",
+              "dataSource": "This.itemCode",
+              "width": 84,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "wlColCodeHdr",
+                "text": "Item"
+              }
+            },
+            {
+              "name": "wlColDesc",
+              "dataSource": "This.description",
+              "width": 154,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "wlColDescHdr",
+                "text": "Labour / Part Description"
+              }
+            },
+            {
+              "name": "wlColQty",
+              "dataSource": "This.qtyText",
+              "width": 40,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "right",
+              "header": {
+                "name": "wlColQtyHdr",
+                "text": "Qty"
+              }
+            },
+            {
+              "name": "wlColTot",
+              "dataSource": "This.totalText",
+              "width": 90,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "right",
+              "header": {
+                "name": "wlColTotHdr",
+                "text": "Total"
+              }
+            }
+          ]
+        },
+        "ddWoLineKind": {
+          "type": "dropdown",
+          "top": 614,
+          "left": 810,
+          "width": 92,
+          "height": 26,
+          "dataSource": "Form.ddWoLineKind",
+          "dataSourceTypeHint": "object",
+          "events": [
+            "onClick"
+          ]
+        },
+        "newWoDescIn": {
+          "type": "input",
+          "top": 616,
+          "left": 908,
+          "width": 168,
+          "height": 22,
+          "dataSource": "Form.newWoDesc",
+          "class": "bodyText",
+          "events": [
+            "onDataChange"
+          ],
+          "multiline": "no"
+        },
+        "newWoQtyIn": {
+          "type": "input",
+          "top": 616,
+          "left": 1082,
+          "width": 44,
+          "height": 22,
+          "dataSource": "Form.newWoQty",
+          "class": "bodyText",
+          "events": [
+            "onDataChange"
+          ],
+          "multiline": "no"
+        },
+        "newWoCostIn": {
+          "type": "input",
+          "top": 616,
+          "left": 1132,
+          "width": 56,
+          "height": 22,
+          "dataSource": "Form.newWoUnitCost",
+          "class": "bodyText",
+          "events": [
+            "onDataChange"
+          ],
+          "multiline": "no"
+        },
+        "btnAddWoLine": {
+          "type": "button",
+          "top": 614,
+          "left": 1194,
+          "width": 62,
+          "height": 26,
+          "text": "+ Line",
+          "class": "actionBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "woProgLbl": {
+          "type": "text",
+          "top": 650,
+          "left": 812,
+          "width": 100,
+          "height": 15,
+          "text": "PROGRESS:",
+          "class": "fieldLabel",
+          "textAlign": "left"
+        },
+        "woProgIn": {
+          "type": "input",
+          "top": 648,
+          "left": 912,
+          "width": 344,
+          "height": 42,
+          "dataSource": "Form.selWoProgress",
+          "class": "bodyText",
+          "events": [
+            "onDataChange"
+          ],
+          "multiline": "yes"
+        },
+        "btnWoEstimate": {
+          "type": "button",
+          "top": 700,
+          "left": 810,
+          "width": 84,
+          "height": 28,
+          "text": "Estimate",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnWoApprove": {
+          "type": "button",
+          "top": 700,
+          "left": 900,
+          "width": 84,
+          "height": 28,
+          "text": "Approve",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnWoStart": {
+          "type": "button",
+          "top": 700,
+          "left": 990,
+          "width": 92,
+          "height": 28,
+          "text": "Start Work",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnWoSignOff": {
+          "type": "button",
+          "top": 700,
+          "left": 1088,
+          "width": 168,
+          "height": 28,
+          "text": "Sign Off -> Bill",
+          "class": "actionBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnPrintWo": {
+          "type": "button",
+          "top": 738,
+          "left": 810,
+          "width": 446,
+          "height": 32,
+          "text": "Export Boatyard Work Order & Estimate PDF",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        }
+      }
+    },
+    {
+      "objects": {
+        "fuelCard": {
+          "type": "rectangle",
+          "top": 126,
+          "left": 220,
+          "width": 504,
+          "height": 184,
+          "class": "cardSurface",
+          "borderRadius": 6
+        },
+        "fuelHdr": {
+          "type": "text",
+          "top": 136,
+          "left": 232,
+          "width": 476,
+          "height": 18,
+          "text": "RECORD DELIVERED FUEL & MARINA SERVICES",
+          "class": "sectionHeading",
+          "textAlign": "left"
+        },
+        "ddBillVessel": {
+          "type": "dropdown",
+          "top": 160,
+          "left": 232,
+          "width": 236,
+          "height": 26,
+          "dataSource": "Form.ddBillVessel",
+          "dataSourceTypeHint": "object",
+          "events": [
+            "onClick"
+          ]
+        },
+        "ddChargeKind": {
+          "type": "dropdown",
+          "top": 160,
+          "left": 476,
+          "width": 234,
+          "height": 26,
+          "dataSource": "Form.ddChargeKind",
+          "dataSourceTypeHint": "object",
+          "events": [
+            "onClick"
+          ]
+        },
+        "billDescLbl": {
+          "type": "text",
+          "top": 196,
+          "left": 232,
+          "width": 84,
+          "height": 15,
+          "text": "Description:",
+          "class": "fieldLabel",
+          "textAlign": "left"
+        },
+        "billDescIn": {
+          "type": "input",
+          "top": 194,
+          "left": 320,
+          "width": 390,
+          "height": 22,
+          "dataSource": "Form.billDescText",
+          "class": "bodyText",
+          "events": [
+            "onDataChange"
+          ],
+          "multiline": "no"
+        },
+        "billQtyLbl": {
+          "type": "text",
+          "top": 228,
+          "left": 232,
+          "width": 56,
+          "height": 15,
+          "text": "Qty:",
+          "class": "fieldLabel",
+          "textAlign": "left"
+        },
+        "billQtyIn": {
+          "type": "input",
+          "top": 226,
+          "left": 290,
+          "width": 82,
+          "height": 22,
+          "dataSource": "Form.billQtyText",
+          "class": "bodyText",
+          "events": [
+            "onDataChange"
+          ],
+          "multiline": "no"
+        },
+        "billRateLbl": {
+          "type": "text",
+          "top": 228,
+          "left": 384,
+          "width": 86,
+          "height": 15,
+          "text": "Unit Price \u00a3:",
+          "class": "fieldLabel",
+          "textAlign": "left"
+        },
+        "billRateIn": {
+          "type": "input",
+          "top": 226,
+          "left": 474,
+          "width": 82,
+          "height": 22,
+          "dataSource": "Form.billUnitPriceText",
+          "class": "bodyText",
+          "events": [
+            "onDataChange"
+          ],
+          "multiline": "no"
+        },
+        "btnRecordCharge": {
+          "type": "button",
+          "top": 262,
+          "left": 232,
+          "width": 478,
+          "height": 32,
+          "text": "Post Delivered Service Charge",
+          "class": "actionBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "acctCard": {
+          "type": "rectangle",
+          "top": 126,
+          "left": 736,
+          "width": 532,
+          "height": 184,
+          "class": "cardSurface",
+          "borderRadius": 6
+        },
+        "acctHdr": {
+          "type": "text",
+          "top": 136,
+          "left": 750,
+          "width": 504,
+          "height": 18,
+          "text": "CUSTOMER ACCOUNT, FX & INVOICE ISSUANCE",
+          "class": "sectionHeading",
+          "textAlign": "left"
+        },
+        "ddBillOwner": {
+          "type": "dropdown",
+          "top": 160,
+          "left": 750,
+          "width": 306,
+          "height": 26,
+          "dataSource": "Form.ddBillOwner",
+          "dataSourceTypeHint": "object",
+          "events": [
+            "onClick"
+          ]
+        },
+        "ddBillCurrency": {
+          "type": "dropdown",
+          "top": 160,
+          "left": 1064,
+          "width": 190,
+          "height": 26,
+          "dataSource": "Form.ddBillCurrency",
+          "dataSourceTypeHint": "object",
+          "events": [
+            "onClick"
+          ]
+        },
+        "acctSum": {
+          "type": "input",
+          "top": 194,
+          "left": 750,
+          "width": 504,
+          "height": 58,
+          "dataSource": "Form.billAccountSummary",
+          "class": "bodyText",
+          "textAlign": "left",
+          "enterable": false,
+          "focusable": false,
+          "borderStyle": "none",
+          "fill": "transparent",
+          "multiline": "yes"
+        },
+        "btnToggleAccountHold": {
+          "type": "button",
+          "top": 262,
+          "left": 750,
+          "width": 214,
+          "height": 32,
+          "text": "Toggle Account Hold",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnIssueInvoice": {
+          "type": "button",
+          "top": 262,
+          "left": 974,
+          "width": 280,
+          "height": 32,
+          "text": "Issue Immutable Invoice",
+          "class": "actionBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "unbCard": {
+          "type": "rectangle",
+          "top": 320,
+          "left": 220,
+          "width": 504,
+          "height": 216,
+          "class": "cardSurface",
+          "borderRadius": 6
+        },
+        "unbHdr": {
+          "type": "text",
+          "top": 330,
+          "left": 232,
+          "width": 476,
+          "height": 18,
+          "text": "UNBILLED DELIVERED SERVICES QUEUE",
+          "class": "sectionHeading",
+          "textAlign": "left"
+        },
+        "lbUnbilledCharges": {
+          "type": "listbox",
+          "listboxType": "collection",
+          "top": 352,
+          "left": 230,
+          "width": 484,
+          "height": 172,
+          "dataSource": "Form.unbilledRows",
+          "resizingMode": "legacy",
+          "selectionMode": "single",
+          "rowHeight": "28px",
+          "headerHeight": "24px",
+          "scrollbarHorizontal": "hidden",
+          "class": "dataGrid",
+          "events": [
+            "onSelectionChange"
+          ],
+          "columns": [
+            {
+              "name": "ubColRef",
+              "dataSource": "This.chargeRef",
+              "width": 104,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "ubColRefHdr",
+                "text": "Charge Ref"
+              }
+            },
+            {
+              "name": "ubColVes",
+              "dataSource": "This.vesselName",
+              "width": 122,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "ubColVesHdr",
+                "text": "Vessel"
+              }
+            },
+            {
+              "name": "ubColKnd",
+              "dataSource": "This.chargeKind",
+              "width": 88,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "ubColKndHdr",
+                "text": "Kind"
+              }
+            },
+            {
+              "name": "ubColQty",
+              "dataSource": "This.qtyText",
+              "width": 68,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "right",
+              "header": {
+                "name": "ubColQtyHdr",
+                "text": "Qty"
+              }
+            },
+            {
+              "name": "ubColNet",
+              "dataSource": "This.netText",
+              "width": 86,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "right",
+              "header": {
+                "name": "ubColNetHdr",
+                "text": "Net \u00a3"
+              }
+            }
+          ]
+        },
+        "invListCard": {
+          "type": "rectangle",
+          "top": 546,
+          "left": 220,
+          "width": 504,
+          "height": 240,
+          "class": "cardSurface",
+          "borderRadius": 6
+        },
+        "invListHdr": {
+          "type": "text",
+          "top": 556,
+          "left": 232,
+          "width": 476,
+          "height": 18,
+          "text": "ISSUED INVOICES & CREDIT NOTES",
+          "class": "sectionHeading",
+          "textAlign": "left"
+        },
+        "lbInvoices": {
+          "type": "listbox",
+          "listboxType": "collection",
+          "top": 578,
+          "left": 230,
+          "width": 484,
+          "height": 196,
+          "dataSource": "Form.invoiceRows",
+          "resizingMode": "legacy",
+          "selectionMode": "single",
+          "rowHeight": "28px",
+          "headerHeight": "24px",
+          "scrollbarHorizontal": "hidden",
+          "class": "dataGrid",
+          "events": [
+            "onSelectionChange"
+          ],
+          "columns": [
+            {
+              "name": "inColNo",
+              "dataSource": "This.invoiceNo",
+              "width": 112,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "inColNoHdr",
+                "text": "Document No"
+              }
+            },
+            {
+              "name": "inColTyp",
+              "dataSource": "This.docType",
+              "width": 82,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "inColTypHdr",
+                "text": "Type"
+              }
+            },
+            {
+              "name": "inColOwn",
+              "dataSource": "This.ownerName",
+              "width": 122,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "inColOwnHdr",
+                "text": "Customer"
+              }
+            },
+            {
+              "name": "inColSt",
+              "dataSource": "This.invStatus",
+              "width": 72,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "inColStHdr",
+                "text": "Status"
+              }
+            },
+            {
+              "name": "inColGrs",
+              "dataSource": "This.grossText",
+              "width": 80,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "right",
+              "header": {
+                "name": "inColGrsHdr",
+                "text": "Gross \u00a3"
+              }
+            }
+          ],
+          "currentItemSource": "Form.selectedInvoiceRow"
+        },
+        "invDetCard": {
+          "type": "rectangle",
+          "top": 320,
+          "left": 736,
+          "width": 532,
+          "height": 466,
+          "class": "cardSurface",
+          "borderRadius": 6
+        },
+        "invDetHdr": {
+          "type": "text",
+          "top": 330,
+          "left": 750,
+          "width": 504,
+          "height": 18,
+          "text": "STATUTORY SNAPSHOT & CREDIT/REISSUE LEDGER",
+          "class": "sectionHeading",
+          "textAlign": "left"
+        },
+        "invDetMeta": {
+          "type": "input",
+          "top": 350,
+          "left": 750,
+          "width": 504,
+          "height": 52,
+          "dataSource": "Form.selInvoiceMeta",
+          "class": "captionText",
+          "textAlign": "left",
+          "enterable": false,
+          "focusable": false,
+          "borderStyle": "none",
+          "fill": "transparent",
+          "multiline": "yes"
+        },
+        "lbInvoiceLines": {
+          "type": "listbox",
+          "listboxType": "collection",
+          "top": 408,
+          "left": 748,
+          "width": 508,
+          "height": 222,
+          "dataSource": "Form.selInvoiceLines",
+          "resizingMode": "legacy",
+          "selectionMode": "single",
+          "rowHeight": "28px",
+          "headerHeight": "24px",
+          "scrollbarHorizontal": "hidden",
+          "class": "dataGrid",
+          "events": [
+            "onSelectionChange"
+          ],
+          "columns": [
+            {
+              "name": "ilColKind",
+              "dataSource": "This.chargeKind",
+              "width": 86,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "ilColKindHdr",
+                "text": "Category"
+              }
+            },
+            {
+              "name": "ilColDesc",
+              "dataSource": "This.description",
+              "width": 214,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "ilColDescHdr",
+                "text": "Line Description"
+              }
+            },
+            {
+              "name": "ilColQty",
+              "dataSource": "This.qtyText",
+              "width": 52,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "right",
+              "header": {
+                "name": "ilColQtyHdr",
+                "text": "Qty"
+              }
+            },
+            {
+              "name": "ilColVat",
+              "dataSource": "This.vatText",
+              "width": 50,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "right",
+              "header": {
+                "name": "ilColVatHdr",
+                "text": "VAT"
+              }
+            },
+            {
+              "name": "ilColGrs",
+              "dataSource": "This.grossText",
+              "width": 90,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "right",
+              "header": {
+                "name": "ilColGrsHdr",
+                "text": "Gross \u00a3"
+              }
+            }
+          ]
+        },
+        "crReasonLbl": {
+          "type": "text",
+          "top": 642,
+          "left": 750,
+          "width": 100,
+          "height": 15,
+          "text": "Credit Reason:",
+          "class": "fieldLabel",
+          "textAlign": "left"
+        },
+        "crReasonIn": {
+          "type": "input",
+          "top": 640,
+          "left": 854,
+          "width": 400,
+          "height": 22,
+          "dataSource": "Form.creditReasonInput",
+          "class": "bodyText",
+          "events": [
+            "onDataChange"
+          ],
+          "multiline": "no"
+        },
+        "crRateLbl": {
+          "type": "text",
+          "top": 672,
+          "left": 750,
+          "width": 160,
+          "height": 15,
+          "text": "Reissue Unit Rate (\u00a3):",
+          "class": "fieldLabel",
+          "textAlign": "left"
+        },
+        "crRateIn": {
+          "type": "input",
+          "top": 670,
+          "left": 914,
+          "width": 96,
+          "height": 22,
+          "dataSource": "Form.adjustedUnitPriceInput",
+          "class": "bodyText",
+          "events": [
+            "onDataChange"
+          ],
+          "multiline": "no"
+        },
+        "btnMarkInvoicePaid": {
+          "type": "button",
+          "top": 704,
+          "left": 750,
+          "width": 148,
+          "height": 32,
+          "text": "Mark Paid",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnCreditAndReissue": {
+          "type": "button",
+          "top": 704,
+          "left": 906,
+          "width": 178,
+          "height": 32,
+          "text": "Credit & Reissue",
+          "class": "actionBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnReprintInvoicePdf": {
+          "type": "button",
+          "top": 704,
+          "left": 1092,
+          "width": 162,
+          "height": 32,
+          "text": "Snapshot PDF",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "invImmNote": {
+          "type": "text",
+          "top": 746,
+          "left": 750,
+          "width": 504,
+          "height": 28,
+          "text": "Direct edit/delete on issued invoices is blocked by InvoiceEntity; corrections create a linked Credit Note + Replacement Invoice.",
+          "class": "captionText",
+          "textAlign": "left"
+        }
+      }
+    },
+    {
+      "objects": {
+        "anChartCard": {
+          "type": "rectangle",
+          "top": 126,
+          "left": 220,
+          "width": 1048,
+          "height": 244,
+          "class": "cardSurface",
+          "borderRadius": 6
+        },
+        "analyticsPic": {
+          "type": "input",
+          "top": 130,
+          "left": 224,
+          "width": 1040,
+          "height": 235,
+          "dataSource": "Form.analyticsPicture",
+          "dataSourceTypeHint": "picture",
+          "pictureFormat": "proportionalCenter",
+          "enterable": false,
+          "focusable": false,
+          "contextMenu": "none",
+          "borderStyle": "none",
+          "fill": "transparent"
+        },
+        "fltCard": {
+          "type": "rectangle",
+          "top": 378,
+          "left": 220,
+          "width": 1048,
+          "height": 78,
+          "class": "cardSurface",
+          "borderRadius": 6
+        },
+        "btnDrillPontoonA": {
+          "type": "button",
+          "top": 386,
+          "left": 232,
+          "width": 144,
+          "height": 26,
+          "text": "Drill: Pontoon A",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnDrillHammerhead": {
+          "type": "button",
+          "top": 386,
+          "left": 382,
+          "width": 168,
+          "height": 26,
+          "text": "Drill: Hammerhead H",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnDrillLift35T": {
+          "type": "button",
+          "top": 386,
+          "left": 556,
+          "width": 146,
+          "height": 26,
+          "text": "Drill: LIFT-35T",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnDrillExpired": {
+          "type": "button",
+          "top": 386,
+          "left": 708,
+          "width": 164,
+          "height": 26,
+          "text": "Drill: Expired Certs",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "ddSavedPresets": {
+          "type": "dropdown",
+          "top": 386,
+          "left": 882,
+          "width": 220,
+          "height": 26,
+          "dataSource": "Form.ddSavedPresets",
+          "dataSourceTypeHint": "object",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnSavePreset": {
+          "type": "button",
+          "top": 386,
+          "left": 1110,
+          "width": 146,
+          "height": 26,
+          "text": "Save Preset",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "srchKwIn": {
+          "type": "input",
+          "top": 422,
+          "left": 232,
+          "width": 186,
+          "height": 22,
+          "dataSource": "Form.searchKeyword",
+          "class": "bodyText",
+          "events": [
+            "onDataChange"
+          ],
+          "placeholder": "Keyword...",
+          "multiline": "no"
+        },
+        "ddSearchEntity": {
+          "type": "dropdown",
+          "top": 420,
+          "left": 426,
+          "width": 148,
+          "height": 26,
+          "dataSource": "Form.ddSearchEntity",
+          "dataSourceTypeHint": "object",
+          "events": [
+            "onClick"
+          ]
+        },
+        "ddSearchHull": {
+          "type": "dropdown",
+          "top": 420,
+          "left": 582,
+          "width": 128,
+          "height": 26,
+          "dataSource": "Form.ddSearchHull",
+          "dataSourceTypeHint": "object",
+          "events": [
+            "onClick"
+          ]
+        },
+        "srchStIn": {
+          "type": "input",
+          "top": 422,
+          "left": 718,
+          "width": 96,
+          "height": 22,
+          "dataSource": "Form.searchStatusText",
+          "class": "bodyText",
+          "events": [
+            "onDataChange"
+          ],
+          "placeholder": "Status",
+          "multiline": "no"
+        },
+        "srchMinIn": {
+          "type": "input",
+          "top": 422,
+          "left": 822,
+          "width": 64,
+          "height": 22,
+          "dataSource": "Form.searchMinText",
+          "class": "bodyText",
+          "events": [
+            "onDataChange"
+          ],
+          "placeholder": "Min",
+          "multiline": "no"
+        },
+        "srchMaxIn": {
+          "type": "input",
+          "top": 422,
+          "left": 892,
+          "width": 64,
+          "height": 22,
+          "dataSource": "Form.searchMaxText",
+          "class": "bodyText",
+          "events": [
+            "onDataChange"
+          ],
+          "placeholder": "Max",
+          "multiline": "no"
+        },
+        "ddSearchSort": {
+          "type": "dropdown",
+          "top": 420,
+          "left": 964,
+          "width": 128,
+          "height": 26,
+          "dataSource": "Form.ddSearchSort",
+          "dataSourceTypeHint": "object",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnRunSearch": {
+          "type": "button",
+          "top": 420,
+          "left": 1100,
+          "width": 78,
+          "height": 26,
+          "text": "Search",
+          "class": "actionBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnExportCsv": {
+          "type": "button",
+          "top": 420,
+          "left": 1184,
+          "width": 72,
+          "height": 26,
+          "text": "CSV",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "resCard": {
+          "type": "rectangle",
+          "top": 464,
+          "left": 220,
+          "width": 782,
+          "height": 322,
+          "class": "cardSurface",
+          "borderRadius": 6
+        },
+        "srchCount": {
+          "type": "input",
+          "top": 472,
+          "left": 232,
+          "width": 540,
+          "height": 18,
+          "dataSource": "Form.searchCountLabel",
+          "class": "sectionHeading",
+          "textAlign": "left",
+          "enterable": false,
+          "focusable": false,
+          "borderStyle": "none",
+          "fill": "transparent",
+          "multiline": "no"
+        },
+        "btnOpenSearchResult": {
+          "type": "button",
+          "top": 470,
+          "left": 824,
+          "width": 168,
+          "height": 26,
+          "text": "Inspect Selected",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "lbSearchResults": {
+          "type": "listbox",
+          "listboxType": "collection",
+          "top": 502,
+          "left": 230,
+          "width": 762,
+          "height": 272,
+          "dataSource": "Form.searchResults",
+          "resizingMode": "legacy",
+          "selectionMode": "single",
+          "rowHeight": "28px",
+          "headerHeight": "24px",
+          "scrollbarHorizontal": "hidden",
+          "class": "dataGrid",
+          "events": [
+            "onSelectionChange",
+            "onDoubleClick"
+          ],
+          "columns": [
+            {
+              "name": "srColType",
+              "dataSource": "This.recordType",
+              "width": 96,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "srColTypeHdr",
+                "text": "Entity"
+              }
+            },
+            {
+              "name": "srColRef",
+              "dataSource": "This.refCode",
+              "width": 112,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "srColRefHdr",
+                "text": "Reference"
+              }
+            },
+            {
+              "name": "srColTit",
+              "dataSource": "This.title",
+              "width": 214,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "srColTitHdr",
+                "text": "Summary"
+              }
+            },
+            {
+              "name": "srColPty",
+              "dataSource": "This.party",
+              "width": 132,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "srColPtyHdr",
+                "text": "Owner / Party"
+              }
+            },
+            {
+              "name": "srColSt",
+              "dataSource": "This.status",
+              "width": 88,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "srColStHdr",
+                "text": "Status"
+              }
+            },
+            {
+              "name": "srColMet",
+              "dataSource": "This.metricText",
+              "width": 104,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "right",
+              "header": {
+                "name": "srColMetHdr",
+                "text": "Metric"
+              }
+            }
+          ],
+          "currentItemSource": "Form.selectedSearchRow"
+        },
+        "histCard": {
+          "type": "rectangle",
+          "top": 464,
+          "left": 1012,
+          "width": 256,
+          "height": 322,
+          "class": "cardSurface",
+          "borderRadius": 6
+        },
+        "histHdr": {
+          "type": "text",
+          "top": 472,
+          "left": 1024,
+          "width": 232,
+          "height": 18,
+          "text": "RECENT & HISTORY",
+          "class": "sectionHeading",
+          "textAlign": "left"
+        },
+        "lbRecentHistory": {
+          "type": "listbox",
+          "listboxType": "collection",
+          "top": 502,
+          "left": 1020,
+          "width": 240,
+          "height": 272,
+          "dataSource": "Form.historyRows",
+          "resizingMode": "legacy",
+          "selectionMode": "single",
+          "rowHeight": "28px",
+          "headerHeight": "24px",
+          "scrollbarHorizontal": "hidden",
+          "class": "dataGrid",
+          "events": [
+            "onSelectionChange"
+          ],
+          "columns": [
+            {
+              "name": "hiColKind",
+              "dataSource": "This.kind",
+              "width": 62,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "hiColKindHdr",
+                "text": "Kind"
+              }
+            },
+            {
+              "name": "hiColLbl",
+              "dataSource": "This.label",
+              "width": 162,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "hiColLblHdr",
+                "text": "Item"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "objects": {
+        "prefLeftCard": {
+          "type": "rectangle",
+          "top": 126,
+          "left": 220,
+          "width": 512,
+          "height": 660,
+          "class": "cardSurface",
+          "borderRadius": 6
+        },
+        "prefAppHdr": {
+          "type": "text",
+          "top": 138,
+          "left": 236,
+          "width": 480,
+          "height": 18,
+          "text": "APPEARANCE & MARITIME COLOUR THEMES",
+          "class": "sectionHeading",
+          "textAlign": "left"
+        },
+        "btnSchemeLight": {
+          "type": "button",
+          "top": 166,
+          "left": 236,
+          "width": 150,
+          "height": 32,
+          "text": "Light Appearance",
+          "class": "actionBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnSchemeDark": {
+          "type": "button",
+          "top": 166,
+          "left": 396,
+          "width": 150,
+          "height": 32,
+          "text": "Dark Appearance",
+          "class": "actionBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnSchemeSystem": {
+          "type": "button",
+          "top": 166,
+          "left": 556,
+          "width": 160,
+          "height": 32,
+          "text": "System Automatic",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "prefThemeLbl": {
+          "type": "text",
+          "top": 214,
+          "left": 236,
+          "width": 480,
+          "height": 16,
+          "text": "NAMED WORKBENCH PALETTES:",
+          "class": "fieldLabel",
+          "textAlign": "left"
+        },
+        "btnThemeAdmiralty": {
+          "type": "button",
+          "top": 236,
+          "left": 236,
+          "width": 150,
+          "height": 32,
+          "text": "Admiralty Navy",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnThemeSolent": {
+          "type": "button",
+          "top": 236,
+          "left": 396,
+          "width": 150,
+          "height": 32,
+          "text": "Solent Daylight",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnThemeBrass": {
+          "type": "button",
+          "top": 236,
+          "left": 556,
+          "width": 160,
+          "height": 32,
+          "text": "Harbour Brass",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "prefDensLbl": {
+          "type": "text",
+          "top": 286,
+          "left": 236,
+          "width": 480,
+          "height": 16,
+          "text": "TABLE DENSITY & DEFAULT STARTUP VIEW:",
+          "class": "fieldLabel",
+          "textAlign": "left"
+        },
+        "btnDensityComfort": {
+          "type": "button",
+          "top": 308,
+          "left": 236,
+          "width": 232,
+          "height": 30,
+          "text": "Comfortable Rows (28px)",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnDensityCompact": {
+          "type": "button",
+          "top": 308,
+          "left": 480,
+          "width": 236,
+          "height": 30,
+          "text": "Compact Watch Rows (24px)",
+          "class": "secondaryBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "prefDefPgLbl": {
+          "type": "text",
+          "top": 354,
+          "left": 236,
+          "width": 180,
+          "height": 16,
+          "text": "Default Landing Page:",
+          "class": "fieldLabel",
+          "textAlign": "left"
+        },
+        "ddDefaultPage": {
+          "type": "dropdown",
+          "top": 350,
+          "left": 420,
+          "width": 296,
+          "height": 26,
+          "dataSource": "Form.ddDefaultPage",
+          "dataSourceTypeHint": "object",
+          "events": [
+            "onClick"
+          ]
+        },
+        "prefMargHdr": {
+          "type": "text",
+          "top": 402,
+          "left": 236,
+          "width": 480,
+          "height": 18,
+          "text": "CONFIGURABLE BERTH SAFETY MARGINS",
+          "class": "sectionHeading",
+          "textAlign": "left"
+        },
+        "prefMargSub": {
+          "type": "text",
+          "top": 424,
+          "left": 236,
+          "width": 480,
+          "height": 30,
+          "text": "Applied automatically by BerthService suitability evaluation across all visitor & annual bookings:",
+          "class": "captionText",
+          "textAlign": "left"
+        },
+        "mLenLbl": {
+          "type": "text",
+          "top": 464,
+          "left": 236,
+          "width": 190,
+          "height": 16,
+          "text": "Length Clearance Margin (m):",
+          "class": "fieldLabel",
+          "textAlign": "left"
+        },
+        "mLenIn": {
+          "type": "input",
+          "top": 462,
+          "left": 440,
+          "width": 100,
+          "height": 22,
+          "dataSource": "Form.prefMarginLen",
+          "class": "bodyText",
+          "events": [
+            "onDataChange"
+          ],
+          "multiline": "no"
+        },
+        "mBeamLbl": {
+          "type": "text",
+          "top": 498,
+          "left": 236,
+          "width": 190,
+          "height": 16,
+          "text": "Beam Clearance Margin (m):",
+          "class": "fieldLabel",
+          "textAlign": "left"
+        },
+        "mBeamIn": {
+          "type": "input",
+          "top": 496,
+          "left": 440,
+          "width": 100,
+          "height": 22,
+          "dataSource": "Form.prefMarginBeam",
+          "class": "bodyText",
+          "events": [
+            "onDataChange"
+          ],
+          "multiline": "no"
+        },
+        "mDraftLbl": {
+          "type": "text",
+          "top": 532,
+          "left": 236,
+          "width": 190,
+          "height": 16,
+          "text": "Under-Keel Margin (m):",
+          "class": "fieldLabel",
+          "textAlign": "left"
+        },
+        "mDraftIn": {
+          "type": "input",
+          "top": 530,
+          "left": 440,
+          "width": 100,
+          "height": 22,
+          "dataSource": "Form.prefMarginDraft",
+          "class": "bodyText",
+          "events": [
+            "onDataChange"
+          ],
+          "multiline": "no"
+        },
+        "btnSaveMargins": {
+          "type": "button",
+          "top": 574,
+          "left": 236,
+          "width": 480,
+          "height": 34,
+          "text": "Save Safety Margins & User Preferences",
+          "class": "actionBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "prefPathInfo": {
+          "type": "input",
+          "top": 624,
+          "left": 236,
+          "width": 480,
+          "height": 42,
+          "dataSource": "Form.prefsPathLabel",
+          "class": "captionText",
+          "textAlign": "left",
+          "enterable": false,
+          "focusable": false,
+          "borderStyle": "none",
+          "fill": "transparent",
+          "multiline": "yes"
+        },
+        "prefPrintInfo": {
+          "type": "text",
+          "top": 676,
+          "left": 236,
+          "width": 480,
+          "height": 40,
+          "text": "Note: Printed PDF documents always render on crisp print-safe white stock independent of dark mode or active screen theme.",
+          "class": "captionText",
+          "textAlign": "left"
+        },
+        "apiCard": {
+          "type": "rectangle",
+          "top": 126,
+          "left": 744,
+          "width": 524,
+          "height": 340,
+          "class": "cardSurface",
+          "borderRadius": 6
+        },
+        "apiHdr": {
+          "type": "text",
+          "top": 138,
+          "left": 760,
+          "width": 492,
+          "height": 18,
+          "text": "EXTERNAL API CACHE & PROVENANCE",
+          "class": "sectionHeading",
+          "textAlign": "left"
+        },
+        "lbApiCache": {
+          "type": "listbox",
+          "listboxType": "collection",
+          "top": 166,
+          "left": 756,
+          "width": 500,
+          "height": 240,
+          "dataSource": "Form.apiCacheRows",
+          "resizingMode": "legacy",
+          "selectionMode": "single",
+          "rowHeight": "28px",
+          "headerHeight": "24px",
+          "scrollbarHorizontal": "hidden",
+          "class": "dataGrid",
+          "events": [
+            "onSelectionChange"
+          ],
+          "columns": [
+            {
+              "name": "acColPrv",
+              "dataSource": "This.provider",
+              "width": 116,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "acColPrvHdr",
+                "text": "Provider"
+              }
+            },
+            {
+              "name": "acColSt",
+              "dataSource": "This.statusCode",
+              "width": 42,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "center",
+              "header": {
+                "name": "acColStHdr",
+                "text": "HTTP"
+              }
+            },
+            {
+              "name": "acColDt",
+              "dataSource": "This.fetchedText",
+              "width": 106,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "acColDtHdr",
+                "text": "Fetched At"
+              }
+            },
+            {
+              "name": "acColSum",
+              "dataSource": "This.summaryText",
+              "width": 220,
+              "enterable": false,
+              "truncateMode": "none",
+              "verticalAlign": "middle",
+              "textAlign": "left",
+              "header": {
+                "name": "acColSumHdr",
+                "text": "Parsed Summary"
+              }
+            }
+          ]
+        },
+        "btnRefreshLiveApis": {
+          "type": "button",
+          "top": 418,
+          "left": 756,
+          "width": 500,
+          "height": 34,
+          "text": "Fetch Live Open-Meteo, Frankfurter & Nager.Date APIs",
+          "class": "actionBtn",
+          "events": [
+            "onClick"
+          ]
+        },
+        "rstCard": {
+          "type": "rectangle",
+          "top": 480,
+          "left": 744,
+          "width": 524,
+          "height": 306,
+          "class": "cardSurface",
+          "borderRadius": 6
+        },
+        "rstHdr": {
+          "type": "text",
+          "top": 494,
+          "left": 760,
+          "width": 492,
+          "height": 18,
+          "text": "SAFEGUARDED DEMONSTRATION DATA RESET",
+          "class": "sectionHeading",
+          "textAlign": "left"
+        },
+        "rstDesc": {
+          "type": "text",
+          "top": 520,
+          "left": 760,
+          "width": 492,
+          "height": 68,
+          "text": "Restores all 15 business tables to the deterministic Bluehaven Marina Bank Holiday dataset (including SV Solent Whisper enquiry RES-2027-0001 and Saturday 09:00 LIFT-35T booking). Personal preferences and themes are preserved.",
+          "class": "bodyText",
+          "textAlign": "left"
+        },
+        "rstConfLbl": {
+          "type": "text",
+          "top": 604,
+          "left": 760,
+          "width": 260,
+          "height": 16,
+          "text": "Type RESET to unlock destructive action:",
+          "class": "fieldLabel",
+          "textAlign": "left"
+        },
+        "rstConfIn": {
+          "type": "input",
+          "top": 602,
+          "left": 1028,
+          "width": 226,
+          "height": 24,
+          "dataSource": "Form.resetConfirmInput",
+          "class": "bodyText",
+          "events": [
+            "onDataChange"
+          ],
+          "placeholder": "Type RESET",
+          "multiline": "no"
+        },
+        "btnResetDemoData": {
+          "type": "button",
+          "top": 646,
+          "left": 760,
+          "width": 494,
+          "height": 36,
+          "text": "Reset Business Data to Baseline Seed",
+          "class": "actionBtn",
+          "events": [
+            "onClick"
+          ]
+        }
+      }
+    }
+  ],
+  "menuBar": "Menu Bar #1"
+}

@@ -1,0 +1,47 @@
+{
+	"ok": true,
+	"generatedAt": "2027-01-01T00:53:19.063Z",
+	"count": 5,
+	"files": [
+		{
+			"ok": true,
+			"form": "PrintInvoice",
+			"pageCount": 1,
+			"path": "/PACKAGE/docs/samples/invoice-INV-2027-0001.pdf",
+			"platformPath": "Macintosh HD:Users:miyako:.copilot:repos:copilot-worktrees:4d-demo-tideworks-ai:miyako-friendly-broccoli:docs:samples:invoice-INV-2027-0001.pdf",
+			"sizeBytes": 31455
+		},
+		{
+			"ok": true,
+			"form": "PrintInvoice",
+			"pageCount": 1,
+			"path": "/PACKAGE/docs/samples/credit-note-CRN-2027-0001.pdf",
+			"platformPath": "Macintosh HD:Users:miyako:.copilot:repos:copilot-worktrees:4d-demo-tideworks-ai:miyako-friendly-broccoli:docs:samples:credit-note-CRN-2027-0001.pdf",
+			"sizeBytes": 33716
+		},
+		{
+			"ok": true,
+			"form": "PrintWorkOrder",
+			"pageCount": 1,
+			"path": "/PACKAGE/docs/samples/work-order-WO-2027-0002.pdf",
+			"platformPath": "Macintosh HD:Users:miyako:.copilot:repos:copilot-worktrees:4d-demo-tideworks-ai:miyako-friendly-broccoli:docs:samples:work-order-WO-2027-0002.pdf",
+			"sizeBytes": 32221
+		},
+		{
+			"ok": true,
+			"form": "PrintBerthPlan",
+			"pageCount": 1,
+			"path": "/PACKAGE/docs/samples/harbour-berth-plan.pdf",
+			"platformPath": "Macintosh HD:Users:miyako:.copilot:repos:copilot-worktrees:4d-demo-tideworks-ai:miyako-friendly-broccoli:docs:samples:harbour-berth-plan.pdf",
+			"sizeBytes": 33136
+		},
+		{
+			"ok": true,
+			"form": "PrintSafetyReport",
+			"pageCount": 1,
+			"path": "/PACKAGE/docs/samples/safety-expiry-report.pdf",
+			"platformPath": "Macintosh HD:Users:miyako:.copilot:repos:copilot-worktrees:4d-demo-tideworks-ai:miyako-friendly-broccoli:docs:samples:safety-expiry-report.pdf",
+			"sizeBytes": 29828
+		}
+	]
+}

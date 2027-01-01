@@ -1,0 +1,39 @@
+{
+	"reopenedAt": "2027-01-01T00:53:11.069Z",
+	"allPassed": true,
+	"totalChecks": 4,
+	"passedChecks": 4,
+	"countsAfterReopen": {
+		"owners": 18,
+		"vessels": 22,
+		"berths": 18,
+		"reservations": 24,
+		"movements": 35,
+		"yardBookings": 15,
+		"workOrders": 11,
+		"invoices": 13,
+		"safetyDocuments": 34
+	},
+	"checks": [
+		{
+			"id": "PERSIST-01",
+			"name": "Startup seed guard leaves populated datafile untouched on reopen",
+			"passed": true
+		},
+		{
+			"id": "PERSIST-02",
+			"name": "Catamaran H-02 reservation & arrival check-in survived database restart",
+			"passed": true
+		},
+		{
+			"id": "PERSIST-03",
+			"name": "MY Kestrel authorised departure override & audit movement survived restart",
+			"passed": true
+		},
+		{
+			"id": "PERSIST-04",
+			"name": "Credited invoices and negative Credit Notes survived restart intact",
+			"passed": true
+		}
+	]
+}
